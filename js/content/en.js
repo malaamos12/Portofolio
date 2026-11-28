@@ -842,7 +842,7 @@ window.SITE_CONTENT = {
         "chip": "Nefr Story"
       },
       "guide": true,
-      "note": "The Instagram 30%-off ad had a 3.46% click rate.",
+      "note": "These numbers are for the Nefr Afro ad (3.57% click rate). The Instagram 30%-off ad was a different ad, with a 3.46% click rate.",
       "runs": [
         {
           "tag": "Click ads",
