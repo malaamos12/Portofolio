@@ -80,7 +80,7 @@ window.SITE_CONTENT = {
     ]
   },
   "metrics": {
-    "note": "Ad numbers come straight from Meta Ads Manager. Sales and commission are client-reported: my ads brought the enquiries and the client’s own team closed the sales. The case studies below show what they mean in practice.",
+    "note": "Ad numbers come straight from Meta Ads Manager. Sales and commission are client-reported: my ads brought the enquiries and the client’s own team closed the sales. The ad spend figure covers the 51 report ads and the real-estate campaigns; the Kapri and Nefr ads are not counted. The case studies below show what they mean in practice.",
     "items": [
       {
         "count": 675,
@@ -98,7 +98,7 @@ window.SITE_CONTENT = {
         "count": 25877,
         "dec": 0,
         "suf": "",
-        "label": "EGP of ad spend managed: the 51 ads in the report plus the real-estate campaigns (Kapri and Nefr ads not counted)"
+        "label": "EGP of ad spend managed (report ads and real-estate campaigns)"
       },
       {
         "count": 1173,
