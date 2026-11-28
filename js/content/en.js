@@ -62,9 +62,9 @@ window.SITE_CONTENT = {
         "href": "#work"
       },
       {
-        "big": "19,156 interactions",
+        "big": "360K EGP commission",
         "for": "for 707 EGP",
-        "out": "360K EGP commission on 18M EGP of land (client-reported)",
+        "out": "On 18M EGP of land (client-reported)",
         "did": "What I did: ran the interaction campaigns and compared Mansoura with all of Egypt.",
         "tag": "Real estate, land",
         "href": "#work"

@@ -224,6 +224,9 @@ header.nav {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+.m {
+  text-align: center;
+}
 .m b {
   display: block;
   font: 700 clamp(2rem, 4.5vw, 3.2rem)/1 var(--font-head);
