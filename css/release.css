@@ -37,3 +37,12 @@ html body main .studio-extra{max-width:none;padding-inline:var(--edge,24px)}
 .w-marquee .stage.dragging{cursor:grabbing}
 .w-marquee .wi img{-webkit-user-drag:none;user-select:none;pointer-events:none}
 .w-marquee .wheel{will-change:transform}
+
+/* intro video button: small "Watch intro" pill at the bottom edge of the portrait, never over the face */
+.portrait .introplay{inset:auto auto 4px 50%;transform:translateX(-50%);width:auto;height:auto;border-radius:999px;background:rgba(11,11,12,.82);border:1px solid var(--gold);padding:6px 16px 6px 7px;display:flex;gap:9px;align-items:center;white-space:nowrap}
+.portrait .introplay:hover,.portrait .introplay:focus-visible{background:rgba(11,11,12,.95)}
+.portrait .introplay .play{transform:none;width:26px;height:26px;font-size:11px;padding-left:2px}
+.portrait .introplay::after{content:"Watch intro";font:600 13px Inter,system-ui,sans-serif;color:var(--text);letter-spacing:.02em}
+html[lang="ar"] .portrait .introplay{padding:6px 7px 6px 16px}
+html[lang="ar"] .portrait .introplay .play{padding-left:0;padding-right:2px}
+html[lang="ar"] .portrait .introplay::after{content:"\0634\0648\0641  \0627\0644\0645\0642\062F\0645\0629";font-family:inherit;font-size:14px;letter-spacing:0}
