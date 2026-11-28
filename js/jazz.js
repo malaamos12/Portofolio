@@ -23,7 +23,7 @@ const Jazz = (function () {
     audio = null,
     mode = "",
     on = false,
-    wantOn = true,
+    wantOn = false,
     held = false,
     vheld = false,
     booting = false,
@@ -436,7 +436,7 @@ const Jazz = (function () {
   function start(user) {
     if (on || booting || vheld) return;
     const st = load();
-    wantOn = st ? st.on !== false : true;
+    wantOn = st ? st.on === true : false;
     if (!wantOn) {
       ui();
       return;

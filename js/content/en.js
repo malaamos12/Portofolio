@@ -95,6 +95,12 @@ window.SITE_CONTENT = {
         "label": "ad reach, summed across those ads (not unique people)"
       },
       {
+        "count": 25877,
+        "dec": 0,
+        "suf": "",
+        "label": "EGP of ad spend managed: the 51 ads in the report plus the real-estate campaigns (Kapri and Nefr ads not counted)"
+      },
+      {
         "count": 1173,
         "dec": 0,
         "suf": "",
@@ -129,7 +135,7 @@ window.SITE_CONTENT = {
       {
         "icon": "ads",
         "t": "Paid ads",
-        "d": "Meta, Google, TikTok, LinkedIn and X ads set up to bring real customers.",
+        "d": "Meta ads (Facebook and Instagram) set up to bring real customers.",
         "who": "me",
         "whoLabel": "Mostafa"
       },
@@ -1383,11 +1389,7 @@ window.SITE_CONTENT = {
       {
         "t": "Paid advertising",
         "chips": [
-          "Meta Ads",
-          "LinkedIn Ads",
-          "Google Ads",
-          "TikTok Ads",
-          "Twitter Ads"
+          "Meta Ads"
         ]
       },
       {
@@ -1412,7 +1414,7 @@ window.SITE_CONTENT = {
   "about": {
     "eyebrow": "About",
     "title": "About me",
-    "lead": "I started in social media in 2017 and have since worked in fitness, real estate, retail, food, art and community projects. I’m curious by habit, I follow trends closely, and I like building teams that enjoy their work. I’m studying Business at Ain Shams University and I work from Cairo."
+    "lead": "I started in social media in 2017 and have since worked in fitness, real estate, retail, food, art and community projects. I’m curious by habit, I follow trends closely, and I like building teams that enjoy their work. I’m studying Business at Ain Shams University and I work from Cairo. Away from work I play the saxophone, and there is a small music button on the site if you want some jazz."
   },
   "certsec": {
     "eyebrow": "Certificates",
@@ -1527,17 +1529,16 @@ window.SITE_CONTENT = {
     "metrics",
     "brands",
     "explore",
-    "how",
     "work",
+    "how",
     "services",
-    "testimonials",
-    "certs",
     "compare",
     "posts",
     "calc",
     "reportsec",
+    "testimonials",
+    "certs",
     "mentor",
-    "music",
     "skills",
     "about"
   ]
