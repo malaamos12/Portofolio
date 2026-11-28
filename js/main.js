@@ -471,12 +471,13 @@
         wheelBox.style.transform = "translate3d(" + -mpos + "px,0,0)";
       };
       const mtick = (t) => {
-        const dt = Math.min(0.05, (t - mlast) / 1000);
+        const dt = Math.min(0.25, Math.max(0, (t - mlast) / 1000));
         mlast = t;
         if (!mdown && !mhover) {
           mpos += mvel * dt;
           /* ease any flick back to the normal drift speed */
-          mvel += (PX_PER_SEC - mvel) * (1 - Math.exp(-dt / 0.7));
+          mvel += (PX_PER_SEC - mvel) * (1 - Math.exp(-dt / 0.45));
+          if (Math.abs(mvel - PX_PER_SEC) < 1.5) mvel = PX_PER_SEC;
           mapply();
         }
         requestAnimationFrame(mtick);
@@ -501,10 +502,9 @@
       });
       wheelStage.addEventListener("pointermove", (e) => {
         if (!mdown || e.pointerId !== mid) return;
-        const dx = e.clientX - mx;
-        mx = e.clientX;
-        mmoved += Math.abs(dx);
-        if (!mdrag && Math.abs(e.clientX - mstart) > 6) {
+        const x = e.clientX;
+        mmoved += Math.abs(x - mstart);
+        if (!mdrag && Math.abs(x - mstart) > 6) {
           mdrag = true;
           wheelStage.classList.add("dragging");
           try {
@@ -512,10 +512,13 @@
           } catch (err) {}
         }
         if (mdrag) {
-          mpos -= dx;
+          /* first move after the threshold also covers the distance already
+             travelled, so the strip stays under the finger */
+          mpos -= x - mx;
+          mx = x;
           mapply();
           const now = performance.now();
-          msamples.push([now, e.clientX]);
+          msamples.push([now, x]);
           while (msamples.length > 2 && now - msamples[0][0] > 120)
             msamples.shift();
         }
