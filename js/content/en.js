@@ -818,9 +818,9 @@ window.SITE_CONTENT = {
       "id": "nefr",
       "eyebrow": "Clothing brand campaign",
       "title": "Nefr Story",
-      "goal": "Help launch a new ancient-Egypt-inspired clothing brand on almost no budget.",
-      "plain": "An ancient-Egypt-inspired clothing brand. On a small budget, one ad brought about 1,500 clicks for under 710 EGP.",
-      "did": "I handled the media buying, content strategy and competitor analysis for the brand.",
+      "goal": "Help launch a client’s new ancient-Egypt-inspired clothing brand on almost no budget.",
+      "plain": "A client’s clothing brand with an ancient-Egypt theme. On a small budget, one ad brought about 1,500 clicks for under 710 EGP.",
+      "did": "I ran the media buying, content strategy and competitor analysis for its launch.",
       "pres": "One ad reached 32,621 people and brought 1,516 clicks for about 710 EGP, or 0.47 EGP a click.",
       "kpis": [
         [
