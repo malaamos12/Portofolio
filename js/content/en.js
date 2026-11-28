@@ -51,7 +51,7 @@ window.SITE_CONTENT = {
   },
   "topresults": {
     "eyebrow": "Results in 10 seconds",
-    "note": "Ad numbers are from Meta Ads Manager. Sales and commission are client-reported. Tap a result for the full story.",
+    "note": "Ad numbers are from Meta Ads Manager. Sales and commission are client-reported: the ads brought the enquiries and the client’s own team closed the sales. Tap a result for the full story.",
     "items": [
       {
         "big": "644 chats",
@@ -80,19 +80,19 @@ window.SITE_CONTENT = {
     ]
   },
   "metrics": {
-    "note": "Ad numbers come straight from Meta Ads Manager. Sales and commission are client-reported. The case studies below show what they mean in practice.",
+    "note": "Ad numbers come straight from Meta Ads Manager. Sales and commission are client-reported: my ads brought the enquiries and the client’s own team closed the sales. The case studies below show what they mean in practice.",
     "items": [
       {
-        "count": 1.04,
-        "dec": 2,
-        "suf": "M",
-        "label": "ad impressions in a single account"
-      },
-      {
-        "count": 588,
+        "count": 675,
         "dec": 0,
         "suf": "K",
-        "label": "people reached in the same account"
+        "label": "ad impressions across the 51 ads in the campaign report"
+      },
+      {
+        "count": 498,
+        "dec": 0,
+        "suf": "K",
+        "label": "ad reach, summed across those ads (not unique people)"
       },
       {
         "count": 1173,
