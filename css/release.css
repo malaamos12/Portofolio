@@ -31,3 +31,9 @@ html body main .studio-extra{max-width:none;padding-inline:var(--edge,24px)}
 /* intro pop-up buffering spinner */
 #introgate.ivloading .ivbox::after{content:"";position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:3px solid rgba(201,162,75,.25);border-top-color:var(--gold);animation:ivspin 1s linear infinite;pointer-events:none}
 @keyframes ivspin{to{transform:rotate(360deg)}}
+
+/* posts strip: draggable by hand, tap opens the post */
+.w-marquee .stage{cursor:grab;user-select:none;-webkit-user-select:none}
+.w-marquee .stage.dragging{cursor:grabbing}
+.w-marquee .wi img{-webkit-user-drag:none;user-select:none;pointer-events:none}
+.w-marquee .wheel{will-change:transform}

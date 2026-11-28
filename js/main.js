@@ -446,6 +446,132 @@
       };
       setLoop();
       addEventListener("resize", setLoop);
+      /* Hands-on control. The strip is moved by script instead of the CSS
+         animation: it keeps drifting by itself, a press stops it, a drag or
+         swipe moves it (and a quick flick carries it faster, then eases
+         back to the normal drift), a plain tap still opens the post, and
+         it resumes on release. Mouse hover also pauses it, as before. */
+      wheelBox.style.animation = "none";
+      let mpos = 0,
+        mvel = PX_PER_SEC,
+        mlast = performance.now(),
+        mdown = false,
+        mhover = false,
+        mid = -1,
+        mx = 0,
+        mstart = 0,
+        mmoved = 0,
+        mdrag = false,
+        msamples = [],
+        msuppress = false;
+      const mloop = () => wheelBox.scrollWidth / 2;
+      const mapply = () => {
+        const l = mloop();
+        mpos = ((mpos % l) + l) % l;
+        wheelBox.style.transform = "translate3d(" + -mpos + "px,0,0)";
+      };
+      const mtick = (t) => {
+        const dt = Math.min(0.05, (t - mlast) / 1000);
+        mlast = t;
+        if (!mdown && !mhover) {
+          mpos += mvel * dt;
+          /* ease any flick back to the normal drift speed */
+          mvel += (PX_PER_SEC - mvel) * (1 - Math.exp(-dt / 0.7));
+          mapply();
+        }
+        requestAnimationFrame(mtick);
+      };
+      requestAnimationFrame(mtick);
+      wheelStage.style.touchAction = "pan-y";
+      wheelStage.addEventListener("pointerenter", (e) => {
+        if (e.pointerType === "mouse") mhover = true;
+      });
+      wheelStage.addEventListener("pointerleave", (e) => {
+        if (e.pointerType === "mouse" && !mdown) mhover = false;
+      });
+      wheelStage.addEventListener("pointerdown", (e) => {
+        if (e.button > 0 || mdown) return;
+        mdown = true;
+        mid = e.pointerId;
+        mx = mstart = e.clientX;
+        mmoved = 0;
+        mdrag = false;
+        mvel = 0;
+        msamples = [[performance.now(), e.clientX]];
+      });
+      wheelStage.addEventListener("pointermove", (e) => {
+        if (!mdown || e.pointerId !== mid) return;
+        const dx = e.clientX - mx;
+        mx = e.clientX;
+        mmoved += Math.abs(dx);
+        if (!mdrag && Math.abs(e.clientX - mstart) > 6) {
+          mdrag = true;
+          wheelStage.classList.add("dragging");
+          try {
+            wheelStage.setPointerCapture(mid);
+          } catch (err) {}
+        }
+        if (mdrag) {
+          mpos -= dx;
+          mapply();
+          const now = performance.now();
+          msamples.push([now, e.clientX]);
+          while (msamples.length > 2 && now - msamples[0][0] > 120)
+            msamples.shift();
+        }
+      });
+      const mend = (e) => {
+        if (!mdown || e.pointerId !== mid) return;
+        mdown = false;
+        if (e.pointerType === "mouse") {
+          const r = wheelStage.getBoundingClientRect();
+          mhover =
+            e.clientX >= r.left &&
+            e.clientX <= r.right &&
+            e.clientY >= r.top &&
+            e.clientY <= r.bottom;
+        }
+        if (mdrag) {
+          /* a drag is not a tap: swallow the click that follows it */
+          msuppress = true;
+          setTimeout(() => (msuppress = false), 60);
+          wheelStage.classList.remove("dragging");
+          const a = msamples[0],
+            b = msamples[msamples.length - 1];
+          const dtm = b ? (b[0] - a[0]) / 1000 : 0;
+          const v = dtm > 0.016 ? -(b[1] - a[1]) / dtm : 0;
+          mvel = Math.max(-2500, Math.min(2500, v));
+        } else {
+          mvel = PX_PER_SEC;
+        }
+        mdrag = false;
+        mid = -1;
+      };
+      wheelStage.addEventListener("pointerup", mend);
+      wheelStage.addEventListener("pointercancel", mend);
+      wheelStage.addEventListener(
+        "click",
+        (e) => {
+          if (msuppress) {
+            e.stopPropagation();
+            e.preventDefault();
+          }
+        },
+        true,
+      );
+      wheelStage.addEventListener("dragstart", (e) => e.preventDefault());
+      /* trackpad / shift-wheel sideways scroll moves it too */
+      wheelStage.addEventListener(
+        "wheel",
+        (e) => {
+          if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+            e.preventDefault();
+            mpos += e.deltaX;
+            mapply();
+          }
+        },
+        { passive: false },
+      );
     }
     const rt = root.dir === "rtl";
     const nav = document.createElement("div");
