@@ -83,18 +83,6 @@ window.SITE_CONTENT = {
     "note": "Ad numbers come straight from Meta Ads Manager. Sales and commission are client-reported: my ads brought the enquiries and the client’s own team closed the sales. The ad spend figure covers the 51 report ads and the real-estate campaigns; the Kapri and Nefr ads are not counted. The case studies below show what they mean in practice.",
     "items": [
       {
-        "count": 675,
-        "dec": 0,
-        "suf": "K",
-        "label": "ad impressions across the 51 ads in the campaign report"
-      },
-      {
-        "count": 498,
-        "dec": 0,
-        "suf": "K",
-        "label": "ad reach, summed across those ads (not unique people)"
-      },
-      {
         "count": 25877,
         "dec": 0,
         "suf": "",
