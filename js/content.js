@@ -758,6 +758,14 @@
     if (a) { a.classList.add('on'); var nv = a.closest('nav'); if (nv && nv.scrollWidth > nv.clientWidth) { var r = a.getBoundingClientRect(), nr = nv.getBoundingClientRect(); nv.scrollLeft += (r.left + r.width / 2) - (nr.left + nr.width / 2); } }
   }, { rootMargin: '-10% 0px -85% 0px' });
   secs.forEach(function (s) { spy.observe(s); });
+  window.addEventListener('scroll', function () {
+    /* IO only fires on intersection changes; at the page bottom force the last section (Contact) */
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2 && secs.length) {
+      links.forEach(function (a) { a.classList.remove('on'); });
+      var a = map[secs[secs.length - 1].id];
+      if (a) a.classList.add('on');
+    }
+  }, { passive: true });
   var rv = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); }
