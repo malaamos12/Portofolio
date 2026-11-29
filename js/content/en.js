@@ -826,9 +826,9 @@ window.SITE_CONTENT = {
       "id": "nefr",
       "eyebrow": "Clothing brand campaign",
       "title": "Nefr Story",
-      "goal": "Help launch a client’s new ancient-Egypt-inspired clothing brand on almost no budget.",
-      "plain": "A client’s clothing brand with an ancient-Egypt theme. On a small budget, one ad brought about 1,500 clicks for under 710 EGP.",
-      "did": "I ran the media buying, content strategy and competitor analysis for its launch.",
+      "goal": "Take a client’s ancient-Egypt-inspired clothing brand from an idea to market on almost no budget.",
+      "plain": "A client’s clothing brand that started as an idea. I took it from idea to market. On a small budget, one ad brought about 1,500 clicks for under 710 EGP.",
+      "did": "The owners had an idea. I set the tee and hoodie prices, planned what to sell and where, set up the Shopify store and cart (Easy Orders) and built the product website. Then I ran the ads and followed up. I also did the content strategy and competitor analysis.",
       "pres": "One ad reached 32,621 people and brought 1,516 clicks for about 710 EGP, or 0.47 EGP a click.",
       "kpis": [
         [
