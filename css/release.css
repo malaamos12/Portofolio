@@ -46,3 +46,28 @@ html body main .studio-extra{max-width:none;padding-inline:var(--edge,24px)}
 html[lang="ar"] .portrait .introplay{padding:6px 7px 6px 16px}
 html[lang="ar"] .portrait .introplay .play{padding-left:0;padding-right:2px}
 html[lang="ar"] .portrait .introplay::after{content:"\0634\0648\0641  \0627\0644\0645\0642\062F\0645\0629";font-family:inherit;font-size:14px;letter-spacing:0}
+
+/* case studies: closed by default, rows open the full case */
+.worktoggle{all:unset;display:inline-flex;align-items:center;gap:14px;cursor:pointer;color:inherit;font:inherit}
+.worktoggle:focus-visible,.caserow:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:8px}
+.rarr{display:inline-grid;place-items:center;width:40px;height:40px;border:1.5px solid var(--gold);border-radius:50%;color:var(--gold);font-size:1.1rem;font-family:Inter,sans-serif;flex:none;transition:transform .25s}
+.worktoggle[aria-expanded=true] .rarr,.caserow[aria-expanded=true] .rarr{transform:rotate(180deg)}
+.worksec{padding-bottom:24px}
+.worksec.open{padding-bottom:0}
+#projects{display:flex;flex-direction:column;gap:12px;padding:8px var(--edge,24px) 40px;max-width:1200px;margin-inline:auto}
+#projects[hidden]{display:none}
+.caseitem{border:1px solid var(--line);border-radius:16px;background:var(--surface,#141416);overflow:hidden}
+.caseitem.open{border-color:var(--gold)}
+.caserow{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;cursor:pointer;color:var(--text)}
+.caserow:hover{background:rgba(201,162,75,.07)}
+.rtxt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.rtxt b{font:700 1.2rem/1.25 var(--font-head)}
+.rnum{color:var(--gold);font-size:.78rem;letter-spacing:.1em}
+.rtease{color:var(--muted);font-size:.95rem;line-height:1.4}
+.caseitem .proj{border-top:1px solid var(--line)}
+/* header nav: every section, a scrollable second row */
+.nav .wrap{flex-wrap:wrap;height:auto;min-height:60px;row-gap:0}
+.nav nav{order:3;flex:0 0 100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nav nav::-webkit-scrollbar{display:none}
+.nav ul,.nav ul{display:flex!important;gap:20px;white-space:nowrap;padding:6px 0 12px;width:max-content}
+.nav a.l{font-size:.9rem}

@@ -16,7 +16,16 @@ window.SITE_CONTENT = {
     "download": "Download",
     "dlCv": "CV",
     "dlPortfolio": "Portfolio",
-    "langToggleHref": "ar/"
+    "langToggleHref": "ar/",
+    "how": "How I work",
+    "team": "Team",
+    "reviews": "Reviews",
+    "certs": "Certificates",
+    "calc": "Calculator",
+    "compare": "Ad ranking",
+    "posts": "Posts",
+    "skills": "Skills",
+    "report": "Campaign report"
   },
   "hero": {
     "eyebrow": "The marketer who listens",
@@ -322,7 +331,8 @@ window.SITE_CONTENT = {
           ],
           "exp": "From the Ads Manager report"
         }
-      ]
+      ],
+      "teaser": "A clothing brand that was only an idea, taken to market on a tiny budget. One ad, 1,516 clicks."
     },
     {
       "id": "fitness",
@@ -577,7 +587,8 @@ window.SITE_CONTENT = {
             "cap": "Trainer 4, new offer: 63 chats at 23.81 EGP - 15 subscriptions sold, 13,500 EGP total"
           }
         }
-      ]
+      ],
+      "teaser": "Five trainers, one retreat, 1,173 chats. What worked, what didn't, and the playbook that stuck."
     },
     {
       "id": "realestate",
@@ -749,7 +760,8 @@ window.SITE_CONTENT = {
             "cap": "Mansoura–Talkha new design: 618 interactions at 0.72 EGP"
           }
         }
-      ]
+      ],
+      "teaser": "644 chats for 1,392 EGP, and a 360K EGP commission on 18M EGP of land (client-reported)."
     }
   ],
   "compare": {
@@ -1402,12 +1414,11 @@ window.SITE_CONTENT = {
     "how",
     "work",
     "services",
-    "compare",
-    "posts",
-    "calc",
-    "reportsec",
     "testimonials",
     "certs",
+    "calc",
+    "compare",
+    "posts",
     "mentor",
     "skills",
     "about"

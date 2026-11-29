@@ -62,7 +62,7 @@
       href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/style.css?v=20261129c4" />
+    <link rel="stylesheet" href="css/style.css?v=20261129c5" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -120,10 +120,19 @@
         >
         <nav aria-label="Main">
           <ul>
-            <li><a class="l" href="#work" data-k="nav.work">Work</a></li>
-            <li><a class="l" href="#mentor" data-k="nav.mentor">Mentorship</a></li>
-            <li><a class="l" href="#about" data-k="nav.about">About</a></li>
-            <li><a class="l" href="#contact" data-k="nav.contact">Contact</a></li>
+            <li><a class="l" href="#how" data-k="nav.how"></a></li>
+            <li><a class="l" href="#work" data-k="nav.work"></a></li>
+            <li><a class="l" href="#services" data-k="nav.team"></a></li>
+            <li><a class="l" href="#testimonials" data-k="nav.reviews"></a></li>
+            <li><a class="l" href="#certificates" data-k="nav.certs"></a></li>
+            <li><a class="l" href="#calc" data-k="nav.calc"></a></li>
+            <li><a class="l" href="#compare" data-k="nav.compare"></a></li>
+            <li><a class="l" data-report="" href="campaign_report.html?lang=en" data-k="nav.report"></a></li>
+            <li><a class="l" href="#posts" data-k="nav.posts"></a></li>
+            <li><a class="l" href="#mentor" data-k="nav.mentor"></a></li>
+            <li><a class="l" href="#skills" data-k="nav.skills"></a></li>
+            <li><a class="l" href="#about" data-k="nav.about"></a></li>
+            <li><a class="l" href="#contact" data-k="nav.contact"></a></li>
           </ul>
         </nav>
 
@@ -213,7 +222,7 @@
           </div>
         </div>
       </section>
-      <section class="how" data-section="how">
+      <section class="how" id="how" data-section="how">
         <div class="wrap">
           <p class="eyebrow" data-k="how.eyebrow"></p>
           <h2 data-k="how.title"></h2>
@@ -291,22 +300,6 @@
       <section class="calc" id="calc" data-section="calc">
         <div class="wrap">
           <div class="calcbox" id="calcBox"></div>
-        </div>
-      </section>
-      <section class="reportsec" data-section="reportsec">
-        <div class="wrap">
-          <div>
-            <h3 data-k="reportsec.title"></h3>
-            <p class="sub-lead" data-k="reportsec.sub"></p>
-          </div>
-          <a
-            class="btn pri"
-            data-goatcounter-click="open-report"
-            data-report=""
-            href="campaign_report.html?lang=en"
-            data-k="reportsec.cta"
-            >Open the report ↗</a
-          >
         </div>
       </section>
       <section class="case" id="mentor" data-section="mentor">
@@ -512,10 +505,10 @@
     </dialog>
 
     <!-- Analytics: paste your tracking snippet here (see README, "Visitor analytics"). -->
-    <script src="js/content/en.js?v=20261129c4"></script>
+    <script src="js/content/en.js?v=20261129c5"></script>
     <script src="js/content.js?v=20261122y4"></script>
-    <script src="js/jazz.js?v=20261129c4"></script>
+    <script src="js/jazz.js?v=20261129c5"></script>
     <script src="js/main.js?v=20261122y4"></script>
     <script src="js/analytics.js?v=20261127b"></script>
-  <!--studio-generated-start--><script>(()=>{const c={"links":[],"embeds":[],"order":["hero","metrics","brands","explore","how","work","services","compare","posts","calc","reportsec","testimonials","certs","mentor","skills","about"]},root="";if(c.portrait){const i=document.querySelector('.portrait img');if(i)i.src=root+c.portrait}const main=document.querySelector('main');for(const id of c.order){const e=[...main.querySelectorAll('[data-section]')].find(e=>e.dataset.section===id);if(e)main.append(e)}const m=document.querySelector('#musicItems')||document.querySelector('[data-section="music"]');if(m){if(c.background){const a=document.createElement('audio');a.controls=true;a.src=root+c.background;m.append(a)}for(const [i,u]of c.links.entries()){const frame=document.createElement('iframe');frame.src=c.embeds[i];frame.title='Music player';frame.loading='lazy';frame.style.cssText='width:100%;max-width:600px;height:210px;border:0;display:block;margin:20px 0';frame.allow='encrypted-media';m.append(frame);const a=document.createElement('a');a.href=u;a.textContent='Open music';a.rel='noopener noreferrer';a.target='_blank';m.append(a)}}})();</script><!--studio-generated-end--></body>
+  <!--studio-generated-start--><script>(()=>{const c={"links":[],"embeds":[],"order":["hero","metrics","brands","explore","how","work","services","testimonials","certs","calc","compare","posts","mentor","skills","about"]},root="";if(c.portrait){const i=document.querySelector('.portrait img');if(i)i.src=root+c.portrait}const main=document.querySelector('main');for(const id of c.order){const e=[...main.querySelectorAll('[data-section]')].find(e=>e.dataset.section===id);if(e)main.append(e)}const m=document.querySelector('#musicItems')||document.querySelector('[data-section="music"]');if(m){if(c.background){const a=document.createElement('audio');a.controls=true;a.src=root+c.background;m.append(a)}for(const [i,u]of c.links.entries()){const frame=document.createElement('iframe');frame.src=c.embeds[i];frame.title='Music player';frame.loading='lazy';frame.style.cssText='width:100%;max-width:600px;height:210px;border:0;display:block;margin:20px 0';frame.allow='encrypted-media';m.append(frame);const a=document.createElement('a');a.href=u;a.textContent='Open music';a.rel='noopener noreferrer';a.target='_blank';m.append(a)}}})();</script><!--studio-generated-end--></body>
 </html>

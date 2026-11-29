@@ -246,8 +246,44 @@
       });
       wrap.append(head, story, band, det);
       art.append(wrap);
-      projWrap.append(art);
+      art.hidden = true;
+      const item = el("div", "caseitem");
+      const rowBtn = el("button", "caserow");
+      rowBtn.type = "button";
+      rowBtn.setAttribute("aria-expanded", "false");
+      rowBtn.setAttribute("aria-controls", p.id);
+      const num = C.lang === "ar" ? String(pi + 1).padStart(2, "0").replace(/\d/g, (dd) => "٠١٢٣٤٥٦٧٨٩"[+dd]) : String(pi + 1).padStart(2, "0");
+      const rt = el("span", "rtxt");
+      rt.append(el("span", "rnum", esc(num)), el("b", null, esc(p.title)), el("span", "rtease", esc(p.teaser || p.plain)));
+      rowBtn.append(rt, el("span", "rarr", "↓"));
+      rowBtn.addEventListener("click", () => {
+        const open = art.hidden;
+        art.hidden = !open;
+        rowBtn.setAttribute("aria-expanded", String(open));
+        item.classList.toggle("open", open);
+      });
+      item.append(rowBtn, art);
+      projWrap.append(item);
     });
+  if (projWrap) {
+    projWrap.hidden = true;
+    const wkH = document.querySelector("#work h2");
+    if (wkH) {
+      const tb = el("button", "worktoggle");
+      tb.type = "button";
+      tb.setAttribute("aria-expanded", "false");
+      tb.setAttribute("aria-controls", "projects");
+      tb.append(el("span", null, wkH.innerHTML), el("span", "rarr", "↓"));
+      wkH.textContent = "";
+      wkH.append(tb);
+      tb.addEventListener("click", () => {
+        const open = projWrap.hidden;
+        projWrap.hidden = !open;
+        tb.setAttribute("aria-expanded", String(open));
+        wkH.closest("section").classList.toggle("open", open);
+      });
+    }
+  }
 
   /* ---------- compare ---------- */
   const chart = $("#compareChart");
@@ -579,7 +615,7 @@
       if (e.isIntersecting) {
         links.forEach(function (a) { a.classList.remove('on'); });
         var a = map[e.target.id];
-        if (a) a.classList.add('on');
+        if (a) { a.classList.add('on'); var nv = a.closest('nav'); if (nv && nv.scrollWidth > nv.clientWidth) { var r = a.getBoundingClientRect(), nr = nv.getBoundingClientRect(); nv.scrollLeft += (r.left + r.width / 2) - (nr.left + nr.width / 2); } }
       }
     });
   }, { rootMargin: '-40% 0px -55% 0px' });
