@@ -54,6 +54,14 @@ window.SITE_CONTENT = {
     "note": "Ad numbers are from Meta Ads Manager. Sales and commission are client-reported: the ads brought the enquiries and the client’s own team closed the sales. Tap a result for the full story.",
     "items": [
       {
+        "big": "1,516 clicks",
+        "for": "for 710 EGP",
+        "out": "0.47 EGP a click on one launch ad, reaching 32,621 people",
+        "did": "What I did: took a client's clothing brand from idea to market. Set the prices, planned what to sell, built the store and site, then ran the ads.",
+        "tag": "Nefr Story",
+        "href": "#work"
+      },
+      {
         "big": "644 chats",
         "for": "for 1,392 EGP",
         "out": "110K EGP commission on a 1.1M EGP apartment (client-reported)",
@@ -67,22 +75,6 @@ window.SITE_CONTENT = {
         "out": "On 18M EGP of land (client-reported)",
         "did": "What I did: ran the interaction campaigns and compared Mansoura with all of Egypt.",
         "tag": "Real estate, land",
-        "href": "#work"
-      },
-      {
-        "big": "67 chats",
-        "for": "for 165 EGP",
-        "out": "The café reports about 30% more income that month",
-        "did": "What I did: ran the December chat campaigns and the content calendar.",
-        "tag": "Kapri Café",
-        "href": "#work"
-      },
-      {
-        "big": "1,516 clicks",
-        "for": "for 710 EGP",
-        "out": "0.47 EGP a click on one launch ad, reaching 32,621 people",
-        "did": "What I did: media buying, content strategy and competitor analysis for a client clothing brand.",
-        "tag": "Nefr Story",
         "href": "#work"
       }
     ]
