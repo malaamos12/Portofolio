@@ -1269,7 +1269,7 @@ window.SITE_CONTENT = {
       },
       {
         "time": "12/2019 – 11/2023",
-        "role": "Social Media Manager",
+        "role": "Freelance Marketing Manager",
         "org": "Kemet"
       },
       {
