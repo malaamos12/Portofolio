@@ -2,8 +2,7 @@
    - No cookies, no session replay, no autocapture, no person profiles.
    - Visitor id lives in sessionStorage only, so it resets when the tab closes.
    - Own visits: open the site once with ?notrack=1 to exclude this browser
-     (?track=1 turns it back on).
-   GoatCounter keeps running separately. */
+     (?track=1 turns it back on). */
 (function () {
   "use strict";
   var KEY = "phc_qLmboB8QBtGu9nRg9CzbdUgTarw7YHr92CS3PvQFT4bi";
@@ -68,10 +67,10 @@
   } catch (e) {}
   if (!dup) send("$pageview", {});
 
-  /* Button clicks: same names GoatCounter uses (data-goatcounter-click). Kept apart from pageviews. */
+  /* Button clicks: same button names as before (data-track-click). Kept apart from pageviews. */
   document.addEventListener("click", function (e) {
-    var t = e.target && e.target.closest ? e.target.closest("[data-goatcounter-click]") : null;
-    if (t) send("button_click", { button: t.getAttribute("data-goatcounter-click") });
+    var t = e.target && e.target.closest ? e.target.closest("[data-track-click]") : null;
+    if (t) send("button_click", { button: t.getAttribute("data-track-click") });
   }, true);
 
   /* Calculator */
