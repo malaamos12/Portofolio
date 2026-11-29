@@ -1305,7 +1305,7 @@ window.SITE_CONTENT = {
   },
   "lb": {
     "prev": "← Prev",
-    "close": "Close (Esc)",
+    "close": "\u2715",
     "next": "Next →"
   },
   "shared": {
