@@ -2551,3 +2551,31 @@ html[lang="ar"] .mqg {
     transform: translateX(50%) translateY(0) scale(1);
   }
 }
+
+/* review screenshots: tap to open, real text under each */
+.svc .tq-shot {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0 0 14px;
+  background: none;
+  border: 0;
+  cursor: zoom-in;
+  text-align: inherit;
+  color: inherit;
+  font: inherit;
+}
+.svc .tq-shot .tq-img {
+  margin-bottom: 6px;
+}
+.svc .tq-view {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--gold);
+}
+.svc blockquote.tq-bq {
+  margin: 0;
+}
+.svc blockquote.tq-bq p.q + p.q {
+  margin-top: -4px;
+}

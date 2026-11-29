@@ -652,21 +652,42 @@
 
   /* ---------- testimonials ---------- */
   const quoteGrid = $("#quoteGrid");
+  if (quoteGrid) quoteGrid.dataset.set = "";
   if (quoteGrid && C.testimonials)
-    C.testimonials.quotes.forEach((q) => {
+    C.testimonials.quotes.forEach((q, qi) => {
       const d = el("div", "svc");
       if (q.img) {
+        /* screenshot opens in the shared viewer; the words are also real text below */
+        const b = el("button", "tq-shot");
+        b.type = "button";
+        b.dataset.cap = q.img.alt || q.name;
+        b.setAttribute("data-lb", "");
+        b.dataset.src = "tq-img-" + qi;
         const im = el("img", "tq-img");
+        im.id = "tq-img-" + qi;
         im.src = ROOT + q.img.src;
         im.alt = q.img.alt || "";
         im.loading = "lazy";
-        d.append(im);
+        b.append(im, el("span", "tq-view", esc(C.shared.viewShot)));
+        d.append(b);
       }
-      d.append(
-        el("p", "q", "\u201C" + q.q + "\u201D"),
-        el("h3", null, q.name),
-        el("span", "who " + (q.cls || "tm"), q.tag)
-      );
+      const en = q.ql === "en";
+      const bq = el("blockquote", "tq-bq");
+      String(q.q)
+        .split(/\n\n/)
+        .forEach((para, pi, all) => {
+          const p = el("p", "q", (pi === 0 ? "\u201C" : "") + esc(para) + (pi === all.length - 1 ? "\u201D" : ""));
+          bq.append(p);
+        });
+      const who = el("span", "who " + (q.cls || "tm"), esc(q.tag));
+      const nm = el("h3", null, esc(q.name));
+      if (en) {
+        [bq, nm, who].forEach((x) => {
+          x.lang = "en";
+          x.dir = "ltr";
+        });
+      }
+      d.append(bq, nm, who);
       quoteGrid.append(d);
     });
 

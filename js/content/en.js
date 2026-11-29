@@ -67,8 +67,8 @@ window.SITE_CONTENT = {
       {
         "count": 25877,
         "dec": 0,
-        "suf": "",
-        "label": "EGP of ad spend managed (report ads and real-estate campaigns)"
+        "suf": " EGP",
+        "label": "of ad spend managed (report ads and real-estate campaigns)"
       },
       {
         "count": 1173,
@@ -207,27 +207,30 @@ window.SITE_CONTENT = {
         "cls": "me"
       },
       {
-        "q": "It’s a truly well-deserved step. We’re already seeing the huge value you bring to the team ya Darsh, looking forward to achieving even more success together!!",
+        "q": "It’s a truly well-deserved step. We’re already seeing the huge value you bring to the team ya Darsh, 👏 looking forward to achieving even more success together!!",
         "name": "Amr Elsayed",
-        "tag": "Workforce Manager, Intelcia",
+        "tag": "Workforce Manager",
+        "ql": "en",
         "img": {
           "src": "assets/images/testimonials/amr-elsayed-linkedin.jpg",
           "alt": "LinkedIn recommendation by Amr Elsayed (screenshot)"
         }
       },
       {
-        "q": "His dedication, professionalism, and exceptional skills stood out immediately. He consistently delivered outstanding results and brought innovative solutions to challenges.",
+        "q": "I had the pleasure of working with Mostafa at Intelcia, and his dedication, professionalism, and exceptional skills stood out immediately. He consistently delivered outstanding results, brought innovative solutions to challenges, and fostered a collaborative work environment.\n\nMostafa is a true asset to any team, and I highly recommend him to anyone looking for a talented person",
         "name": "Abdelrahman Moataz",
-        "tag": "Workforce scheduling & planning",
+        "tag": "Workforce scheduling & planning || Flutter freelancer | RTM | Mobile developer | Android | IOS",
+        "ql": "en",
         "img": {
           "src": "assets/images/testimonials/moataz-linkedin.jpg",
           "alt": "LinkedIn recommendation by Abdelrahman Moataz (screenshot)"
         }
       },
       {
-        "q": "Mostafa is one of the greatest talents I’ve worked with: helpful, dedicated, with high attention to detail.",
+        "q": "Mostafa is one of the greatest talents I’ve worked with, helpful dedicated with high attention to details",
         "name": "Abdelrahman Khalid",
-        "tag": "Business Analysis & Solutions",
+        "tag": "Business Analysis & Solutions | Customer Service Operations | Digital Transformation",
+        "ql": "en",
         "img": {
           "src": "assets/images/testimonials/khalid-linkedin.jpg",
           "alt": "LinkedIn recommendation by Abdelrahman Khalid (screenshot)"
@@ -254,9 +257,10 @@ window.SITE_CONTENT = {
         "tag": "ALX Relationship Manager"
       },
       {
-        "q": "Very detailed and insightful sessions, especially in digital marketing and SEO. You made a notable impact.",
+        "q": "Mostafa, your sessions were very detailed and insightful, especially in digital marketing and SEO. You provided effective guidance and actionable insights, which were highly appreciated. Your approachability and willingness to share specific, impactful information helped participants feel more confident in their career paths. You made a notable impact, particularly in marketing and SEO fields.",
+        "ql": "en",
         "name": "ALX Egypt",
-        "tag": "Community Coach feature",
+        "tag": "Community Coach",
         "img": {
           "src": "assets/images/testimonials/alx-coach-quote.jpg?v=20261121",
           "alt": "ALX Egypt Community Coach graphic thanking Mostafa Alaa for detailed, insightful sessions"
