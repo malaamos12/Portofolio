@@ -777,6 +777,20 @@
        immutable commit), falling back to the Pages copy if the CDN errors. */
     const IV_CDN =
       "https://cdn.jsdelivr.net/gh/malaamos12/Portofolio@8219f442602956e0453ee164c6101edaec61dc40/assets/video/";
+    /* The files and labels come from content (Studio: "Intro video").
+       Only a site path or an https link is accepted. Empty = built-in default. */
+    const IVC = (window.SITE_CONTENT && window.SITE_CONTENT.introVideo) || {};
+    const ivOk = (v) =>
+      typeof v === "string" &&
+      v.trim() &&
+      (/^https:\/\/[^\s"'<>\\]+$/i.test(v.trim()) ||
+        (/^[A-Za-z0-9._\/-]+$/.test(v.trim()) && !v.includes("..") && !v.startsWith("/")));
+    const ivUrl = (v) => (/^https:/i.test(v) ? v.trim() : ROOT + v.trim());
+    const ivVer = /^[A-Za-z0-9]{1,24}$/.test(IVC.version || "") ? IVC.version : "20261128d";
+    const ivH2 = $("h2", introGate);
+    if (typeof IVC.title === "string" && IVC.title.trim() && ivH2) ivH2.textContent = IVC.title.trim();
+    if (typeof IVC.playLabel === "string" && IVC.playLabel.trim())
+      introOpen.setAttribute("aria-label", IVC.playLabel.trim());
     const ivConn = navigator.connection || {};
     const ivSlow =
       !!ivConn.saveData ||
@@ -784,9 +798,18 @@
       ivConn.effectiveType === "2g" ||
       ivConn.effectiveType === "3g";
     const ivSmall = Math.min(screen.width, screen.height) < 500;
-    const ivRend = ivSlow || ivSmall ? "intro-mobile.mp4" : "intro.mp4";
-    iv.src = IV_CDN + ivRend;
-    iv.dataset.localSrc = ROOT + "assets/video/" + ivRend + "?v=20261128d";
+    const ivWantMobile = ivSlow || ivSmall;
+    const ivDefault = "assets/video/" + (ivWantMobile ? "intro-mobile.mp4" : "intro.mp4");
+    const ivDesk = ivOk(IVC.desktop) ? IVC.desktop.trim() : "assets/video/intro.mp4";
+    const ivMob = ivOk(IVC.mobile) ? IVC.mobile.trim() : ivDesk;
+    const ivPick = ivWantMobile ? ivMob : ivDesk;
+    if (ivPick === ivDefault) {
+      /* built-in files: jsDelivr first, Pages copy as the fallback */
+      iv.src = IV_CDN + ivDefault.split("/").pop();
+      iv.dataset.localSrc = ROOT + ivDefault + "?v=" + ivVer;
+    } else {
+      iv.src = ivUrl(ivPick);
+    }
     iv.addEventListener(
       "error",
       () => {
@@ -803,7 +826,9 @@
       },
       true,
     );
-    iv.poster = ROOT + "assets/images/intro-poster.jpg?v=20261128d";
+    iv.poster = ivOk(IVC.poster)
+      ? ivUrl(IVC.poster)
+      : ROOT + "assets/images/intro-poster.jpg?v=" + ivVer;
     let ivMusic = false;
     let ivAudio = [];
     /* Start buffering in the background once the page is idle, so the

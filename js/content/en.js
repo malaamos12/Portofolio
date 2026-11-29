@@ -1310,6 +1310,14 @@ window.SITE_CONTENT = {
     "viewShot": "View the original screenshot",
     "reportLink": "See it in the campaign report ↗"
   },
+  "introVideo": {
+    "title": "45-second intro",
+    "playLabel": "Play the 45-second intro video",
+    "desktop": "assets/video/intro.mp4",
+    "mobile": "assets/video/intro-mobile.mp4",
+    "poster": "assets/images/intro-poster.jpg",
+    "version": "20261128d"
+  },
   "order": [
     "hero",
     "metrics",

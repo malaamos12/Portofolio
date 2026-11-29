@@ -1310,6 +1310,14 @@ window.SITE_CONTENT = {
     "viewShot": "شوف اللقطة الأصلية",
     "reportLink": "شوفه في تقرير الحملات ↗"
   },
+  "introVideo": {
+    "title": "فيديو تعريفي · ٤٥ ثانية",
+    "playLabel": "شغّل الفيديو التعريفي (٤٥ ثانية)",
+    "desktop": "assets/video/intro.mp4",
+    "mobile": "assets/video/intro-mobile.mp4",
+    "poster": "assets/images/intro-poster.jpg",
+    "version": "20261128d"
+  },
   "order": [
     "hero",
     "metrics",
