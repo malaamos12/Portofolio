@@ -209,7 +209,7 @@ window.SITE_CONTENT = {
       {
         "q": "It’s a truly well-deserved step. We’re already seeing the huge value you bring to the team ya Darsh, 👏 looking forward to achieving even more success together!!",
         "name": "Amr Elsayed",
-        "tag": "Workforce Manager",
+        "tag": "Workforce Manager, Intelcia",
         "ql": "en",
         "img": {
           "src": "assets/images/testimonials/amr-elsayed-linkedin.jpg",
