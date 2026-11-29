@@ -149,3 +149,7 @@ html[lang="ar"] .portrait .introplay::after{content:"\0634\0648\0641  \0627\0644
 }
 /* KPI bands with five stats: shrink numbers so columns never collide */
 .casestats:has(> :nth-child(5)) .cstat b{font-size:clamp(1.5rem,2.3vw,2rem)}
+@media (max-width:560px){
+.hero .wrap,[dir=rtl] .hero .wrap{padding-inline-end:var(--edge)}
+.portrait .badge{width:52px;height:52px;bottom:auto;top:-6px}
+}
