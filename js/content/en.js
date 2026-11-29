@@ -772,7 +772,7 @@ window.SITE_CONTENT = {
           }
         }
       ],
-      "teaser": "644 chats for 1,392 EGP, and a 360K EGP commission on 18M EGP of land (client-reported)."
+      "teaser": "644 chats for 1,392 EGP. All four properties sold: 760K EGP commission on 30.8M EGP of apartments and land (client-reported)."
     }
   ],
   "posts": {
@@ -883,8 +883,8 @@ window.SITE_CONTENT = {
           2.5
         ],
         "conv": [
-          2,
-          4
+          0.5,
+          1
         ],
         "usCpl": 16.61,
         "cpp": [

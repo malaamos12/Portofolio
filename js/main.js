@@ -27,63 +27,40 @@
       localStorage.setItem(KEY, JSON.stringify({ l, at: Date.now() }));
     } catch (e) {}
   };
-  const toggle = $("#langToggle");
-  if (toggle)
-    toggle.addEventListener("click", () => saveLang(isAr ? "en" : "ar"));
-
-  /* ---------- language gate (English page only) ---------- */
-  const gate = $("#langgate");
-  const lockEls = $$("header.nav, main, footer");
-  function lock(on) {
-    lockEls.forEach((e) =>
-      on ? e.setAttribute("inert", "") : e.removeAttribute("inert"),
-    );
-    document.body.style.overflow = on ? "hidden" : "";
-  }
+  /* ---------- language: no gate, small nav switch ---------- */
+  /* First visit follows the browser language. A click on the nav switch is
+     remembered (14 days) and wins over the browser on later visits. */
+  $$(".langswitch a[data-lang]").forEach((a) =>
+    a.addEventListener("click", () => saveLang(a.dataset.lang)),
+  );
   function boot(user) {
     document.body.classList.add("go");
     if (typeof Jazz !== "undefined") Jazz.start(user);
   }
+  /* Only a manual click on the switch is remembered. Auto-detection never
+     saves, so a shared link to either page always opens. */
   if (isAr) {
-    saveLang("ar");
+    if (readLang() === "en") {
+      location.replace("../" + location.hash);
+      return;
+    }
     boot(false);
-  } else if (gate) {
+  } else {
     const saved = readLang();
     if (saved === "ar") {
       location.replace("ar/" + location.hash);
-    } else if (saved === "en") {
-      boot(false);
-    } else {
-      gate.hidden = false;
-      lock(true);
-      $("[data-lang=en]", gate).focus();
-      $$("[data-lang]", gate).forEach((b) =>
-        b.addEventListener("click", () => {
-          const l = b.dataset.lang;
-          saveLang(l);
-          if (l === "ar") {
-            location.href = "ar/";
-            return;
-          }
-          gate.hidden = true;
-          lock(false);
-          boot(true);
-          $("#top").focus({ preventScroll: true });
-        }),
-      );
-      gate.addEventListener("keydown", (e) => {
-        if (e.key !== "Tab") return;
-        const f = $$("button", gate);
-        const i = f.indexOf(document.activeElement);
-        if (e.shiftKey && i <= 0) {
-          e.preventDefault();
-          f[f.length - 1].focus();
-        } else if (!e.shiftKey && i === f.length - 1) {
-          e.preventDefault();
-          f[0].focus();
-        }
-      });
+      return;
     }
+    if (saved !== "en") {
+      const browserAr = (
+        navigator.languages || [navigator.language || ""]
+      ).some((l) => /^ar\b/i.test(l));
+      if (browserAr) {
+        location.replace("ar/" + location.hash);
+        return;
+      }
+    }
+    boot(false);
   }
 
   /* ---------- scroll reveals ---------- */

@@ -882,14 +882,31 @@ footer {
 .lgbtns .btn[lang="ar"] {
   font-family: "Cairo", system-ui, Tahoma, sans-serif;
 }
-#langToggle {
-  font: 600 0.9rem var(--font-body);
-  padding: 7px 16px;
-  cursor: pointer;
-  background: none;
+.langswitch {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1.5px solid var(--gold);
+  border-radius: 99px;
+  overflow: hidden;
 }
-#langToggle[lang="ar"] {
+.langswitch a {
+  font: 600 0.9rem var(--font-body);
+  padding: 7px 14px;
+  color: var(--gold);
+  text-decoration: none;
+  line-height: 1.2;
+  transition: 0.25s;
+}
+.langswitch a[lang="ar"] {
   font-family: "Cairo", system-ui, Tahoma, sans-serif;
+}
+.langswitch a:hover {
+  background: rgba(201, 162, 75, 0.12);
+}
+.langswitch a.on,
+.langswitch a.on:hover {
+  background: var(--gold);
+  color: #0b0b0c;
 }
 html[lang="ar"] {
   --font-head: "Amiri", "Noto Naskh Arabic", Georgia, serif;

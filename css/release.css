@@ -128,3 +128,13 @@ html[lang="ar"] .portrait .introplay::after{content:"\0634\0648\0641  \0627\0644
 .calchead h2{margin:0;font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;background:linear-gradient(120deg,#f1d98f,var(--gold) 55%,#a67c2a);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
 .calcspark{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--gold);color:#111;font-size:1.3rem;flex:none}
 .calcbox .cl>.eyebrow{display:none}
+/* narrow phones: keep logo, menu button and language switch on one row without clipping */
+@media (max-width:560px){
+.menubtn .mblabel{display:none}
+.menubtn{padding:8px 12px;margin-inline-end:8px;gap:0}
+.langswitch a{padding:7px 10px;font-size:.85rem}
+}
+@media (max-width:380px){
+.nav .logo{font-size:.85rem}
+.langswitch a{padding:7px 8px}
+}
