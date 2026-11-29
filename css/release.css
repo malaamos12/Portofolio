@@ -138,3 +138,10 @@ html[lang="ar"] .portrait .introplay::after{content:"\0634\0648\0641  \0627\0644
 .nav .logo{font-size:.85rem}
 .langswitch a{padding:7px 8px}
 }
+/* phone audit: CTA above the fold, floating buttons clear of text */
+@media (max-width:560px){
+:root{--edge-end:max(var(--edge),72px)}
+.hero{padding:24px 0 32px}
+.hero .wrap>.portrait{width:min(180px,52vw)}
+.hero p.lead{font-size:1.05rem;margin:16px 0 20px}
+}

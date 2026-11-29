@@ -64,28 +64,43 @@
   }
 
   /* ---------- scroll reveals ---------- */
-  const reveal = new IntersectionObserver(
-    (es) =>
-      es.forEach((e) => {
-        if (!e.isIntersecting) return;
-        const el = e.target;
-        el.classList.add("in");
-        if (el.classList.contains("svc")) el.classList.add("drawn");
-        reveal.unobserve(el);
-        setTimeout(() => {
-          el.classList.remove("rv", "in");
-          el.style.transitionDelay = "";
-        }, 1200);
-      }),
-    { threshold: 0.12 },
-  );
-  $$(
+  const revealEls = $$(
     ".pr, .svc, .runs, .sk, .m, .deck, .mu, .reportbar, .calcbox, .cover, .proj .plain, .tl > div",
-  ).forEach((el, k) => {
-    el.classList.add("rv");
-    el.style.transitionDelay = (k % 4) * 90 + "ms";
-    reveal.observe(el);
-  });
+  );
+  if ("IntersectionObserver" in window) {
+    const reveal = new IntersectionObserver(
+      (es) =>
+        es.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const el = e.target;
+          el.classList.add("in");
+          if (el.classList.contains("svc")) el.classList.add("drawn");
+          reveal.unobserve(el);
+          setTimeout(() => {
+            el.classList.remove("rv", "in");
+            el.style.transitionDelay = "";
+          }, 1200);
+        }),
+      { threshold: 0.12 },
+    );
+    revealEls.forEach((el, k) => {
+      el.classList.add("rv");
+      el.style.transitionDelay = (k % 4) * 90 + "ms";
+      reveal.observe(el);
+    });
+    /* safety net: if the observer misses an element already on screen,
+       reveal it anyway so content never stays faded */
+    setTimeout(() => {
+      revealEls.forEach((el) => {
+        if (el.classList.contains("in")) return;
+        const r = el.getBoundingClientRect();
+        if (r.top < innerHeight && r.bottom > 0) {
+          el.classList.add("in");
+          if (el.classList.contains("svc")) el.classList.add("drawn");
+        }
+      });
+    }, 2500);
+  }
 
   /* ---------- split headings (word by word) ---------- */
   function split(el) {

@@ -363,6 +363,10 @@ window.SITE_CONTENT = {
           "chats started"
         ],
         [
+          "19.72 EGP",
+          "average cost per chat"
+        ],
+        [
           "1.85 EGP",
           "cheapest chat"
         ],
