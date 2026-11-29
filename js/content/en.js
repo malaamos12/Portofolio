@@ -31,7 +31,7 @@ window.SITE_CONTENT = {
     "report": "Campaign report"
   },
   "hero": {
-    "eyebrow": "The marketer who listens",
+    "eyebrow": "Meta ads for fitness trainers, real estate and cafes in Egypt",
     "titleHtml": "Marketing starts with <em>listening</em>.",
     "lead": "Good marketing doesn’t start with a playbook. It starts with your customers — what they want, what they scroll past, what makes them buy. Listen to that and the strategy writes itself. It’s the same rule the saxophone teaches: listen first, then play.",
     "ctaCall": "Book a free call",
