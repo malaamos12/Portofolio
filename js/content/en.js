@@ -1102,7 +1102,7 @@ window.SITE_CONTENT = {
       {
         "count": 3000,
         "suf": "+",
-        "label": "people coached"
+        "label": "people coached across 12 sessions and events"
       }
     ],
     "videoTitle": "ALX interview",
