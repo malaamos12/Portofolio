@@ -145,3 +145,5 @@ html[lang="ar"] .portrait .introplay::after{content:"\0634\0648\0641  \0627\0644
 .hero .wrap>.portrait{width:min(180px,52vw)}
 .hero p.lead{font-size:1.05rem;margin:16px 0 20px}
 }
+/* KPI bands with five stats: shrink numbers so columns never collide */
+.casestats:has(> :nth-child(5)) .cstat b{font-size:clamp(1.5rem,2.3vw,2rem)}
