@@ -381,7 +381,7 @@ window.SITE_CONTENT = {
         "chip": "A New Year offer for one of the trainers"
       },
       "guide": true,
-      "note": "One Ramadan offer video reached 41,706 people for US$20.40 (March 2025). On ads with 10 or more chats, the cost per chat ran from 1.85 to 55 EGP",
+      "note": "One Ramadan offer video reached 41,706 people for US$20.40 (about 1,000 EGP, March 2025). On ads with 10 or more chats, the cost per chat ran from 1.85 to 55 EGP",
       "runs": [
         {
           "tag": "Chat ads",
@@ -637,7 +637,7 @@ window.SITE_CONTENT = {
         "chip": "644 chats from a single campaign"
       },
       "guide": true,
-      "note": "Best ad in Mansoura–Talkha reached 165K people for 2,481.68 EGP.",
+      "note": "A fifth Mansoura–Talkha ad (not one of the four cards above) reached 165K people for 2,481.68 EGP.",
       "runs": [
         {
           "tag": "Chat ads",
@@ -894,7 +894,8 @@ window.SITE_CONTENT = {
         "cpp": [
           200,
           600
-        ]
+        ],
+        "price": 70000
       },
       {
         "id": "food",

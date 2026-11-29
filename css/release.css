@@ -67,7 +67,7 @@ html[lang="ar"] .portrait .introplay::after{content:"\0634\0648\0641  \0627\0644
 .caseitem .proj{border-top:1px solid var(--line)}
 /* header nav: desktop links; on phones and tablets a menu button opens a side panel */
 .menubtn,.menuback,.sidemenu{display:none}
-@media (max-width:1100px){
+@media (max-width:1200px){
 .nav nav{display:none}
 .nav .logo span{white-space:nowrap}
 .nav .logo{font-size:.95rem;gap:6px}

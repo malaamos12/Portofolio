@@ -492,7 +492,7 @@
       sel("c-cty", K.fields.country, K.countries),
       sel("c-obj", K.fields.objective, K.objectives),
       inp("c-b", K.fields.budget, "10000"),
-      inp("c-v", K.fields.price, "2000")
+      inp("c-v", K.fields.price, String((K.industries[0] && K.industries[0].price) || 2000))
     );
     const ass = el("div", "assumps");
     const out = el("div", "out");
@@ -586,7 +586,7 @@
       const r2 = (v) => (v >= 100 ? fmt(v, 0) : fmt(v, 1));
       mk(K.assumed);
       mk(costLabel + ": " + r2(cost) + (C.lang === "ar" ? "\u00a0جنيه (" : "\u00a0EGP (") + K.range + " " + r2(costLo) + "–" + r2(costHi) + ")");
-      if (convLabel) mk(convLabel + ": " + fmt(conv, conv < 10 ? 1 : 0) + (C.lang === "ar" ? "٪" : "%"));
+      if (convLabel) mk(convLabel + ": " + fmt(conv, conv < 10 ? 2 : 0) + (C.lang === "ar" ? "٪" : "%") + " (" + K.range + " " + fmt(convLo, convLo < 10 ? 1 : 0) + "–" + fmt(convHi, convHi < 10 ? 1 : 0) + (C.lang === "ar" ? "٪)" : "%)"));
       tween("results", results, 0);
       tween("cust", cust, cust < 10 ? 1 : 0);
       tween("rev", rev, 0);
@@ -594,7 +594,12 @@
       tween("roas", roas, 1, "×");
       tween("roi", roi * 100, 0, C.lang === "ar" ? "٪" : "%");
     }
-    ["c-ind", "c-cty", "c-obj", "c-b", "c-v"].forEach((id) =>
+    $("#c-ind").addEventListener("input", () => {
+      const ind = K.industries.find((i) => i.id === $("#c-ind").value);
+      if (ind && ind.price) $("#c-v").value = ind.price;
+      run();
+    });
+    ["c-cty", "c-obj", "c-b", "c-v"].forEach((id) =>
       $("#" + id).addEventListener("input", run)
     );
     run();
@@ -658,9 +663,11 @@
 
   /* ---------- testimonials ---------- */
   const quoteGrid = $("#quoteGrid");
+  const quoteGridTop = $("#quoteGridTop");
   if (quoteGrid) quoteGrid.dataset.set = "";
   if (quoteGrid && C.testimonials)
     C.testimonials.quotes.forEach((q, qi) => {
+      const target = quoteGridTop && qi < 3 ? quoteGridTop : quoteGrid;
       const d = el("div", "svc");
       if (q.img) {
         /* screenshot opens in the shared viewer; the words are also real text below */
@@ -694,7 +701,7 @@
         });
       }
       d.append(bq, nm, who);
-      quoteGrid.append(d);
+      target.append(d);
     });
 
   /* ---------- certificates ---------- */
@@ -744,6 +751,7 @@
   var spy = new IntersectionObserver(function (es) {
     es.forEach(function (e) { e.isIntersecting ? visible.add(e.target) : visible.delete(e.target); });
     var current = secs.filter(function (s) { return visible.has(s); })[0];
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2 && secs.length) current = secs[secs.length - 1]; /* page bottom: last section (Contact) wins */
     if (!current) return; /* between sections: keep the last highlight */
     links.forEach(function (a) { a.classList.remove('on'); });
     var a = map[current.id];
