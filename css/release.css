@@ -73,3 +73,19 @@ html[lang="ar"] .portrait .introplay::after{content:"\0634\0648\0641  \0627\0644
 .nav ul{display:flex!important;gap:20px;white-space:nowrap;padding:6px 0 12px;width:max-content}
 .nav a.l{font-size:.9rem}
 }
+
+/* What people say: one collapsible section (reviews, then certificates) */
+.peoplehead{margin:0}
+.peoplesub{margin-top:14px}
+#testimonials{padding-bottom:24px}
+#peopleBody[hidden]{display:none}
+#peopleBody{padding-top:24px}
+.peoplecerts{margin-top:56px}
+.peoplehead .worktoggle{font-size:inherit}
+/* calculator header */
+.calchead{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 auto 28px;text-align:center}
+.calchead::before,.calchead::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.calchead::after{transform:scaleX(-1)}
+.calchead h2{margin:0;font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;background:linear-gradient(120deg,#f1d98f,var(--gold) 55%,#a67c2a);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.calcspark{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--gold);color:#111;font-size:1.3rem;flex:none}
+.calcbox .cl>.eyebrow{display:none}

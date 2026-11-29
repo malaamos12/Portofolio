@@ -285,6 +285,16 @@
     }
   }
 
+  const pTog = document.getElementById("peopleToggle"), pBody = document.getElementById("peopleBody");
+  if (pTog && pBody) {
+    pTog.addEventListener("click", () => {
+      const open = pBody.hidden;
+      pBody.hidden = !open;
+      pTog.setAttribute("aria-expanded", String(open));
+      pTog.closest("section").classList.toggle("open", open);
+    });
+  }
+
   /* ---------- compare ---------- */
   const chart = $("#compareChart");
   if (chart && C.compare) {

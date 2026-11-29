@@ -19,7 +19,7 @@ window.SITE_CONTENT = {
     "langToggleHref": "ar/",
     "how": "How I work",
     "team": "Team",
-    "reviews": "Reviews",
+    "reviews": "Reviews and certificates",
     "certs": "Certificates",
     "calc": "Calculator",
     "compare": "Ad ranking",
@@ -183,8 +183,12 @@ window.SITE_CONTENT = {
       }
     ]
   },
+  "people": {
+    "title": "What people say",
+    "sub": "Reviews from people I worked with, and the papers behind the practice."
+  },
   "testimonials": {
-    "eyebrow": "What people say",
+    "eyebrow": "Reviews",
     "title": "Don’t take my word for it.",
     "sub": "What my manager, teammates and trainees say, and the recognition my coaching work earned.",
     "quotes": [
@@ -1154,7 +1158,6 @@ window.SITE_CONTENT = {
           "Instagram",
           "TikTok",
           "Facebook",
-          "Twitter",
           "LinkedIn"
         ]
       },
@@ -1165,11 +1168,19 @@ window.SITE_CONTENT = {
         ]
       },
       {
+        "t": "Online stores and sales",
+        "chips": [
+          "Easy Orders",
+          "Shopify",
+          "Salla",
+          "Zid"
+        ]
+      },
+      {
         "t": "Tools and analytics",
         "chips": [
           "Canva",
           "Meta Creator Studio",
-          "Google Suite",
           "Microsoft Office",
           "Cross-platform analytics"
         ]
