@@ -2579,3 +2579,8 @@ html[lang="ar"] .mqg {
 .svc blockquote.tq-bq p.q + p.q {
   margin-top: -4px;
 }
+
+/* stats footnote: use the full row on phones (it sat in one half-width grid column) */
+.metrics .wrap > .note {
+  grid-column: 1 / -1;
+}
