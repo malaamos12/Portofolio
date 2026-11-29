@@ -764,116 +764,6 @@ window.SITE_CONTENT = {
       "teaser": "644 chats for 1,392 EGP, and a 360K EGP commission on 18M EGP of land (client-reported)."
     }
   ],
-  "compare": {
-    "title": "For the numbers people: every chat campaign, ranked by cost",
-    "guide": "Cost per chat for the 13 campaigns in my Ads Manager screenshots. Client names are hidden — tap a row to see the original screenshot. Lower is better.",
-    "rows": [
-      {
-        "name": "Real estate · apartment",
-        "small": "122 chats · 204 EGP",
-        "w": 5.6,
-        "v": "1.67 EGP",
-        "src": "i-mb9",
-        "cap": "Real estate, apartment: 1.67 EGP per chat, 122 conversations · 204 EGP"
-      },
-      {
-        "name": "Real estate · apartment (2nd campaign)",
-        "small": "644 chats · 1,392 EGP",
-        "w": 7.2,
-        "v": "2.16 EGP",
-        "src": "i-mb8",
-        "cap": "Real estate, apartment: 2.16 EGP per chat, 644 conversations · 1,392 EGP"
-      },
-      {
-        "name": "Café · December offer",
-        "small": "67 chats · 165 EGP",
-        "w": 8.2,
-        "v": "2.46 EGP",
-        "src": "i-mb11",
-        "cap": "Café, December: 2.46 EGP per chat, 67 conversations · 165 EGP"
-      },
-      {
-        "name": "Chat campaign (name hidden)",
-        "small": "194 chats · 556 EGP",
-        "w": 9.5,
-        "v": "2.87 EGP",
-        "src": "i-mb13",
-        "cap": "Chat campaign: 2.87 EGP per chat, 194 conversations · 556 EGP"
-      },
-      {
-        "name": "Chat campaign (name hidden)",
-        "small": "228 chats · 700 EGP",
-        "w": 10.2,
-        "v": "3.07 EGP",
-        "src": "i-mb14",
-        "cap": "Chat campaign: 3.07 EGP per chat, 228 conversations · 700 EGP"
-      },
-      {
-        "name": "Café · December offer (2)",
-        "small": "90 chats · 541 EGP",
-        "w": 20,
-        "v": "6.01 EGP",
-        "src": "i-mb10",
-        "cap": "Café, December: 6.01 EGP per chat, 90 conversations · 541 EGP"
-      },
-      {
-        "name": "Chat campaign (name hidden)",
-        "small": "106 chats · 952 EGP",
-        "w": 29.9,
-        "v": "8.98 EGP",
-        "src": "i-mb1",
-        "cap": "Chat campaign: 8.98 EGP per chat, 106 conversations · 952 EGP"
-      },
-      {
-        "name": "Chat campaign (name hidden)",
-        "small": "62 chats · 589 EGP",
-        "w": 31.6,
-        "v": "9.51 EGP",
-        "src": "i-mb12",
-        "cap": "Chat campaign: 9.51 EGP per chat, 62 conversations · 589 EGP"
-      },
-      {
-        "name": "Fitness · yoga retreat",
-        "small": "65 chats · 1,062 EGP",
-        "w": 54.3,
-        "v": "16.33 EGP",
-        "src": "i-mb15",
-        "cap": "Fitness, yoga retreat: 16.33 EGP per chat, 65 conversations · 1,062 EGP"
-      },
-      {
-        "name": "Chat campaign (name hidden)",
-        "small": "17 chats · 362 EGP",
-        "w": 70.8,
-        "v": "21.28 EGP",
-        "src": "i-mb6",
-        "cap": "Chat campaign: 21.28 EGP per chat, 17 conversations · 362 EGP"
-      },
-      {
-        "name": "Chat campaign (name hidden)",
-        "small": "56 chats · 1,203 EGP",
-        "w": 71.4,
-        "v": "21.47 EGP",
-        "src": "i-mb17",
-        "cap": "Chat campaign: 21.47 EGP per chat, 56 conversations · 1,203 EGP"
-      },
-      {
-        "name": "Chat campaign (name hidden)",
-        "small": "33 chats · 763 EGP",
-        "w": 76.9,
-        "v": "23.11 EGP",
-        "src": "i-mb4",
-        "cap": "Chat campaign: 23.11 EGP per chat, 33 conversations · 763 EGP"
-      },
-      {
-        "name": "Fitness · trainer offer",
-        "small": "41 chats · 1,232 EGP",
-        "w": 100,
-        "v": "30.06 EGP",
-        "src": "i-mb5",
-        "cap": "Fitness, trainer offer: 30.06 EGP per chat, 41 conversations · 1,232 EGP"
-      }
-    ]
-  },
   "posts": {
     "eyebrow": "Published posts",
     "title": "Posts I made.",
@@ -1417,7 +1307,6 @@ window.SITE_CONTENT = {
     "testimonials",
     "certs",
     "calc",
-    "compare",
     "posts",
     "mentor",
     "skills",
