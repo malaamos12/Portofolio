@@ -138,3 +138,18 @@ html[lang="ar"] .portrait .introplay::after{content:"\0634\0648\0641  \0627\0644
 .nav .logo{font-size:.85rem}
 .langswitch a{padding:7px 8px}
 }
+/* phone audit: CTA above the fold, floating buttons clear of text */
+@media (max-width:560px){
+:root{--edge-end:max(var(--edge),72px)}
+.hero{padding:16px 0 28px}
+.hero .wrap>.portrait{width:min(150px,44vw)}
+.hero h1{font-size:clamp(2.2rem,7.5vw,3rem)}
+.hero p.lead{font-size:1rem;margin:14px 0 18px}
+.hero .eyebrow{font-size:.72rem}
+}
+/* KPI bands with five stats: shrink numbers so columns never collide */
+.casestats:has(> :nth-child(5)) .cstat b{font-size:clamp(1.5rem,2.3vw,2rem)}
+@media (max-width:560px){
+.hero .wrap,[dir=rtl] .hero .wrap{padding-inline-end:var(--edge)}
+.portrait .badge{width:52px;height:52px;bottom:auto;top:-6px}
+}

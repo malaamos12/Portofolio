@@ -262,6 +262,11 @@
         rowBtn.setAttribute("aria-expanded", String(open));
         item.classList.toggle("open", open);
       });
+      if (pi === 0) {
+        art.hidden = false;
+        rowBtn.setAttribute("aria-expanded", "true");
+        item.classList.add("open");
+      }
       item.append(rowBtn, art);
       projWrap.append(item);
     });
