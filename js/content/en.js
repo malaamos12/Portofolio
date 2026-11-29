@@ -6,6 +6,9 @@ window.SITE_CONTENT = {
     "description": "Marketing that starts with listening. Strategy, content, paid ads and training for businesses of any size, with real campaign results."
   },
   "nav": {
+    "menu": "Menu",
+    "menuClose": "Close menu",
+    "menuLead": "Sections",
     "skip": "Skip to work",
     "work": "Work",
     "mentor": "Mentorship",

@@ -295,6 +295,98 @@
     });
   }
 
+  /* ---------- phone menu: slide-in side panel ---------- */
+  (function () {
+    const N = C.nav || {};
+    const hdr = document.querySelector("header.nav .wrap");
+    if (!hdr || !N.menu) return;
+    const items = [["how", "#how"], ["work", "#work"], ["team", "#services"], ["reviews", "#testimonials"], ["calc", "#calc"], ["posts", "#posts"], ["mentor", "#mentor"], ["skills", "#skills"], ["about", "#about"], ["contact", "#contact"]];
+    const rep = document.querySelector("header.nav a[data-report]");
+    const toAr = (n) => (C.lang === "ar" ? String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[+d]) : String(n));
+    const btn = el("button", "menubtn");
+    btn.type = "button";
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", "sidemenu");
+    btn.innerHTML = '<span class="mbicon" aria-hidden="true"><i></i><i></i></span><span class="mblabel">' + esc(N.menu) + "</span>";
+    const lt = document.getElementById("langToggle");
+    hdr.insertBefore(btn, lt);
+    const back = el("div", "menuback");
+    const panel = el("aside", "sidemenu");
+    panel.id = "sidemenu";
+    panel.setAttribute("aria-label", N.menu);
+    panel.setAttribute("role", "dialog");
+    panel.setAttribute("aria-modal", "true");
+    panel.inert = true;
+    const top = el("div", "smtop");
+    const lead = el("span", "smlead", esc(N.menuLead || ""));
+    const x = el("button", "smclose");
+    x.type = "button";
+    x.setAttribute("aria-label", N.menuClose || "Close");
+    x.innerHTML = "<span></span><span></span>";
+    top.append(lead, x);
+    const ul = el("ul", "smlist");
+    const links = [];
+    items.forEach(([k2, href], i) => {
+      if (!N[k2] || !document.querySelector(href)) return;
+      const li = el("li");
+      li.style.setProperty("--i", i);
+      const a = el("a", null, '<span class="smn">' + toAr(String(i + 1).padStart(2, "0")) + '</span><span class="smt">' + esc(N[k2]) + '</span><span class="sma">→</span>');
+      a.href = href;
+      a.dataset.t = href;
+      li.append(a);
+      ul.append(li);
+      links.push(a);
+    });
+    if (rep) {
+      const li = el("li", "smrep");
+      li.style.setProperty("--i", items.length);
+      const a = el("a", null, '<span class="smn">↗</span><span class="smt">' + esc(N.report) + '</span><span class="sma">→</span>');
+      a.href = rep.getAttribute("href");
+      li.append(a);
+      ul.append(li);
+    }
+    const call = document.querySelector(".hero .btn.pri");
+    const foot = el("div", "smfoot");
+    if (call) {
+      const c = el("a", "btn pri", call.innerHTML);
+      c.href = call.href; c.target = "_blank"; c.rel = "noopener";
+      foot.append(c);
+    }
+    panel.append(top, ul, foot);
+    document.body.append(back, panel);
+    let lastFocus = null;
+    const setActive = () => {
+      let cur = null;
+      links.forEach((a) => { const t = document.querySelector(a.dataset.t); if (t && t.getBoundingClientRect().top <= innerHeight * 0.4) cur = a; });
+      links.forEach((a) => a.classList.toggle("on", a === cur));
+    };
+    const open = () => {
+      lastFocus = document.activeElement;
+      setActive();
+      panel.inert = false;
+      document.documentElement.classList.add("menu-open");
+      btn.setAttribute("aria-expanded", "true");
+      setTimeout(() => x.focus(), 120);
+    };
+    const close = (restore) => {
+      document.documentElement.classList.remove("menu-open");
+      btn.setAttribute("aria-expanded", "false");
+      panel.inert = true;
+      if (restore !== false && lastFocus) lastFocus.focus();
+    };
+    btn.addEventListener("click", open);
+    x.addEventListener("click", () => close());
+    back.addEventListener("click", () => close());
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.documentElement.classList.contains("menu-open")) close(); });
+    links.forEach((a) => a.addEventListener("click", (e) => {
+      e.preventDefault();
+      const t = document.querySelector(a.dataset.t);
+      close(false);
+      setTimeout(() => { if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }, 280);
+    }));
+    matchMedia("(min-width:1101px)").addEventListener("change", (m) => { if (m.matches) close(false); });
+  })();
+
   /* ---------- compare ---------- */
   const chart = $("#compareChart");
   if (chart && C.compare) {

@@ -65,14 +65,53 @@ html[lang="ar"] .portrait .introplay::after{content:"\0634\0648\0641  \0627\0644
 .rnum{color:var(--gold);font-size:.78rem;letter-spacing:.1em}
 .rtease{color:var(--muted);font-size:.95rem;line-height:1.4}
 .caseitem .proj{border-top:1px solid var(--line)}
-/* header nav: seven links; on small screens a scrollable second row */
+/* header nav: desktop links; on phones and tablets a menu button opens a side panel */
+.menubtn,.menuback,.sidemenu{display:none}
 @media (max-width:1100px){
-.nav .wrap{flex-wrap:wrap;height:auto;min-height:60px;row-gap:0}
-.nav nav{order:3;flex:0 0 100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.nav nav::-webkit-scrollbar{display:none}
-.nav ul{display:flex!important;gap:20px;white-space:nowrap;padding:6px 0 12px;width:max-content}
-.nav a.l{font-size:.9rem}
+.nav nav{display:none}
+.nav .logo span{white-space:nowrap}
+.nav .logo{font-size:.95rem;gap:6px}
+.nav .wrap>.btn.sec{padding-inline:14px}
+.menubtn{display:inline-flex;align-items:center;gap:10px;margin-inline-start:auto;margin-inline-end:10px;padding:8px 14px 8px 11px;border:1px solid var(--gold);border-radius:99px;background:linear-gradient(135deg,rgba(201,162,75,.18),rgba(201,162,75,.04));color:var(--text);font:600 .9rem var(--font-body);cursor:pointer;transition:background .25s,transform .2s}
+.menubtn:active{transform:scale(.96)}
+.menubtn:focus-visible,.smclose:focus-visible,.smlist a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.mbicon{display:inline-flex;flex-direction:column;gap:5px;align-items:flex-start}
+.mbicon i{display:block;height:2px;background:var(--gold);border-radius:2px;transition:width .25s}
+.mbicon i:nth-child(1){width:18px}
+.mbicon i:nth-child(2){width:11px}
+.menubtn:hover .mbicon i:nth-child(2){width:18px}
+[dir=rtl] .mbicon{align-items:flex-end}
+.menuback{display:block;position:fixed;inset:0;z-index:90;background:rgba(5,5,6,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.sidemenu{display:flex;flex-direction:column;position:fixed;z-index:100;top:0;bottom:0;inset-inline-start:0;width:min(88vw,380px);padding:22px 22px 26px;background:radial-gradient(120% 60% at 0 0,rgba(201,162,75,.2),transparent 60%),#0d0d0f;border-inline-end:1px solid rgba(201,162,75,.45);box-shadow:24px 0 60px rgba(0,0,0,.55);transform:translateX(-104%);transition:transform .5s cubic-bezier(.22,1,.36,1);overflow-y:auto}
+[dir=rtl] .sidemenu{transform:translateX(104%);box-shadow:-24px 0 60px rgba(0,0,0,.55)}
+.menu-open{overflow:hidden}
+.menu-open .menuback{opacity:1;visibility:visible}
+.menu-open .sidemenu,[dir=rtl].menu-open .sidemenu{transform:none}
+.smtop{display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;margin-bottom:6px;border-bottom:1px solid rgba(201,162,75,.35)}
+.smlead{color:var(--gold);font:600 .78rem var(--font-body);letter-spacing:.18em;text-transform:uppercase}
+.smclose{all:unset;position:relative;width:40px;height:40px;border:1.5px solid var(--gold);border-radius:50%;cursor:pointer;flex:none;transition:transform .3s}
+.smclose:hover{transform:rotate(90deg)}
+.smclose span{position:absolute;left:11px;top:19px;width:16px;height:2px;background:var(--gold);border-radius:2px}
+.smclose span:first-child{transform:rotate(45deg)}
+.smclose span:last-child{transform:rotate(-45deg)}
+.smlist{list-style:none;margin:0;padding:0;flex:1}
+.smlist li{opacity:0;transform:translateX(-18px);transition:opacity .4s,transform .5s cubic-bezier(.22,1,.36,1);border-bottom:1px solid rgba(255,255,255,.07)}
+[dir=rtl] .smlist li{transform:translateX(18px)}
+.menu-open .smlist li{opacity:1;transform:none;transition-delay:calc(.12s + var(--i)*.045s)}
+.smlist a{display:flex;align-items:baseline;gap:14px;padding:14px 4px;color:var(--text);text-decoration:none}
+.smn{color:var(--gold);font:600 .72rem var(--font-body);letter-spacing:.12em;min-width:22px}
+.smt{flex:1;font:700 1.45rem/1.2 var(--font-head);transition:color .2s,transform .3s}
+.sma{color:var(--gold);opacity:0;transform:translateX(-8px);transition:.3s}
+[dir=rtl] .sma{transform:translateX(8px) scaleX(-1)}
+[dir=rtl] .smlist a:hover .sma,[dir=rtl] .smlist a.on .sma{transform:scaleX(-1)}
+.smlist a:hover .smt,.smlist a.on .smt{color:var(--gold)}
+.smlist a:hover .sma,.smlist a.on .sma{opacity:1;transform:none}
+.smlist a.on .smn::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-inline-end:6px}
+.smrep .smt{font-size:1.15rem;font-family:var(--font-body);font-weight:600}
+.smfoot{padding-top:18px}
+.smfoot .btn{display:flex;justify-content:center;width:100%}
 }
+@media (prefers-reduced-motion:reduce){.sidemenu,.menuback,.smlist li{transition:none}}
 
 /* What people say: one collapsible section (reviews, then certificates) */
 .peoplehead{margin:0}
