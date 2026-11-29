@@ -266,16 +266,17 @@
       projWrap.append(item);
     });
   if (projWrap) {
-    projWrap.hidden = true;
+    projWrap.hidden = false;
     const wkH = document.querySelector("#work h2");
     if (wkH) {
       const tb = el("button", "worktoggle");
       tb.type = "button";
-      tb.setAttribute("aria-expanded", "false");
+      tb.setAttribute("aria-expanded", "true");
       tb.setAttribute("aria-controls", "projects");
       tb.append(el("span", null, wkH.innerHTML), el("span", "rarr", "↓"));
       wkH.textContent = "";
       wkH.append(tb);
+      wkH.closest("section").classList.add("open");
       tb.addEventListener("click", () => {
         const open = projWrap.hidden;
         projWrap.hidden = !open;
