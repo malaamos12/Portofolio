@@ -76,6 +76,14 @@ window.SITE_CONTENT = {
         "did": "What I did: ran the December chat campaigns and the content calendar.",
         "tag": "Kapri Café",
         "href": "#work"
+      },
+      {
+        "big": "1,516 clicks",
+        "for": "for 710 EGP",
+        "out": "0.47 EGP a click on one launch ad, reaching 32,621 people",
+        "did": "What I did: media buying, content strategy and competitor analysis for a client clothing brand.",
+        "tag": "Nefr Story",
+        "href": "#work"
       }
     ]
   },
@@ -1517,8 +1525,8 @@ window.SITE_CONTENT = {
     "metrics",
     "brands",
     "explore",
-    "work",
     "how",
+    "work",
     "services",
     "compare",
     "posts",
