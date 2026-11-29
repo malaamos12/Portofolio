@@ -746,7 +746,7 @@
   var links = Array.prototype.slice.call(document.querySelectorAll('header.nav nav a.l[href^="#"]'));
   var map = {};
   links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
-  var secs = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  var secs = Array.prototype.slice.call(document.querySelectorAll('main section[id], body > section.contact[id]'));
   var visible = new Set();
   var spy = new IntersectionObserver(function (es) {
     es.forEach(function (e) { e.isIntersecting ? visible.add(e.target) : visible.delete(e.target); });
