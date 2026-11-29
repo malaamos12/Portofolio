@@ -55,5 +55,6 @@ python3 -m http.server 8000
 ## Notes
 
 - Browsers only allow sound after a user action. The music starts when a visitor chooses a language. On the report page it may wait for the first tap.
-- The page loads two Google Fonts (Fraunces, Inter, plus Cairo and Amiri for Arabic). Without internet access it falls back to system fonts.
+- Fonts are self-hosted in `assets/fonts` (Fraunces, Inter, Cairo, Amiri). The page makes no request to Google Fonts and works offline.
+- Analytics is PostHog only (`js/analytics.js`). GoatCounter and Google Ads are not used.
 - A request for `assets/audio/music.mp3` returning 404 in the browser console is expected when no music file is added.
