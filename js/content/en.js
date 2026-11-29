@@ -20,7 +20,7 @@ window.SITE_CONTENT = {
   },
   "hero": {
     "eyebrow": "The marketer who listens",
-    "titleHtml": "Marketing starts with \u003cem>listening\u003c/em>.",
+    "titleHtml": "Marketing starts with <em>listening</em>.",
     "lead": "Good marketing doesn’t start with a playbook. It starts with your customers — what they want, what they scroll past, what makes them buy. Listen to that and the strategy writes itself. It’s the same rule the saxophone teaches: listen first, then play.",
     "ctaCall": "Book a free call",
     "ctaWork": "See my work",
@@ -46,36 +46,6 @@ window.SITE_CONTENT = {
         "n": "03",
         "t": "Create",
         "d": "I make the content, run the campaigns, check the results and fix what isn’t working."
-      }
-    ]
-  },
-  "topresults": {
-    "eyebrow": "Results in 10 seconds",
-    "note": "Ad numbers are from Meta Ads Manager. Sales and commission are client-reported: the ads brought the enquiries and the client’s own team closed the sales. Tap a result for the full story.",
-    "items": [
-      {
-        "big": "1,516 clicks",
-        "for": "for 710 EGP",
-        "out": "0.47 EGP a click on one launch ad, reaching 32,621 people",
-        "did": "What I did: took a client's clothing brand from idea to market. Set the prices, planned what to sell, built the store and site, then ran the ads.",
-        "tag": "Nefr Story",
-        "href": "#work"
-      },
-      {
-        "big": "644 chats",
-        "for": "for 1,392 EGP",
-        "out": "110K EGP commission on a 1.1M EGP apartment (client-reported)",
-        "did": "What I did: ran the message campaigns and tested photos against video.",
-        "tag": "Real estate",
-        "href": "#work"
-      },
-      {
-        "big": "360K EGP commission",
-        "for": "for 707 EGP",
-        "out": "On 18M EGP of land (client-reported)",
-        "did": "What I did: ran the interaction campaigns and compared Mansoura with all of Egypt.",
-        "tag": "Real estate, land",
-        "href": "#work"
       }
     ]
   },
@@ -300,174 +270,57 @@ window.SITE_CONTENT = {
   },
   "projects": [
     {
-      "id": "realestate",
-      "eyebrow": "Real estate",
-      "title": "Real Estate Apartments and Lands",
-      "goal": "A property seller needed real buyer conversations for apartments in Faisal and land in Mansoura–Talkha, not just ad views.",
-      "plain": "People looking for a flat or a plot of land messaged the seller directly. Each conversation cost about 2 EGP.",
-      "did": "I ran message campaigns and engagement campaigns, tried photos against video, and compared people in Mansoura with people across Egypt.",
-      "pres": "Buyers messaged for about 2 EGP a chat. The best campaign started 644 conversations for 1,392 EGP. All four properties sold: 760,000 EGP in commission on 30.8M EGP of apartments and land.",
+      "id": "nefr",
+      "eyebrow": "Clothing brand campaign",
+      "title": "Nefr Story",
+      "goal": "Take a client’s ancient-Egypt-inspired clothing brand from an idea to market on almost no budget.",
+      "plain": "A client’s clothing brand that started as an idea. I took it from idea to market. On a small budget, one ad brought about 1,500 clicks for under 710 EGP.",
+      "did": "The owners had an idea. I set the tee and hoodie prices, planned what to sell and where, set up the Shopify store and cart (Easy Orders) and built the product website. Then I ran the ads and followed up. I also did the content strategy and competitor analysis.",
+      "pres": "One ad reached 32,621 people and brought 1,516 clicks for about 710 EGP, or 0.47 EGP a click.",
       "kpis": [
         [
-          "760K EGP",
-          "commission on sold properties"
+          "32,621",
+          "people reached"
         ],
         [
-          "1.67 EGP",
-          "cheapest chat"
+          "1,516",
+          "clicks"
         ],
         [
-          "644",
-          "chats in the best campaign"
-        ],
-        [
-          "165K",
-          "reached by one ad"
+          "0.47 EGP",
+          "cost per click"
         ]
       ],
       "cover": {
-        "src": "assets/images/cover-realestate.jpg?v=20261121",
-        "alt": "Modern residential buildings at dusk with warm windows lighting up",
-        "chip": "644 chats from a single campaign"
+        "src": "assets/images/cover-nefr.jpg?v=20261122",
+        "alt": "Nefr Story logo - gold winged figure with the brand name in English and Arabic",
+        "chip": "Nefr Story"
       },
       "guide": true,
-      "note": "Best ad in Mansoura–Talkha reached 165K people for 2,481.68 EGP.",
+      "note": "These numbers are for the Nefr Afro ad (3.57% click rate). The Instagram 30%-off ad was a different ad, with a 3.46% click rate.",
       "runs": [
         {
-          "tag": "Chat ads",
-          "title": "Faisal Apartment, 40 St",
-          "heroN": "644",
-          "heroL": "chats started",
-          "eachV": "2.16 EGP",
-          "eachL": "per chat",
+          "tag": "Click ads",
+          "title": "Nefr Afro",
+          "heroN": "1,516",
+          "heroL": "link clicks",
+          "eachV": "0.47 EGP",
+          "eachL": "per click",
           "mini": [
             [
               "Spent",
-              "1,391.74 EGP"
-            ],
-            [
-              "Commission earned",
-              "110,000 EGP"
-            ],
-            [
-              "Deal closed",
-              "1.1M EGP"
+              "709.92 EGP"
             ],
             [
               "Reached",
-              "22,959"
+              "32,621"
             ],
             [
-              "CPC",
-              "1.11 EGP"
+              "Click rate",
+              "3.57%"
             ]
           ],
-          "proof": {
-            "src": "i-mb8",
-            "cap": "Faisal Apartment, 40 St: 644 chats at 2.16 EGP"
-          }
-        },
-        {
-          "tag": "Chat ads",
-          "title": "Faisal Apartment",
-          "heroN": "122",
-          "heroL": "chats started",
-          "eachV": "1.67 EGP",
-          "eachL": "per chat",
-          "mini": [
-            [
-              "Spent",
-              "203.67 EGP"
-            ],
-            [
-              "Commission earned",
-              "70,000 EGP"
-            ],
-            [
-              "Deal closed",
-              "700K EGP"
-            ],
-            [
-              "Reached",
-              "6,154"
-            ],
-            [
-              "CPC",
-              "0.91 EGP"
-            ]
-          ],
-          "proof": {
-            "src": "i-mb9",
-            "cap": "Faisal Apartment: 122 chats at 1.67 EGP"
-          }
-        },
-        {
-          "tag": "Interaction ads",
-          "title": "Mansoura–Talkha",
-          "heroN": "19,156",
-          "heroL": "post interactions",
-          "eachV": "0.037 EGP",
-          "eachL": "per interaction",
-          "mini": [
-            [
-              "Spent",
-              "707.13 EGP"
-            ],
-            [
-              "Commission earned",
-              "360,000 EGP"
-            ],
-            [
-              "Land sold",
-              "18M EGP"
-            ],
-            [
-              "Reached",
-              "46,867"
-            ],
-            [
-              "CPC",
-              "1.56 EGP"
-            ]
-          ],
-          "proof": {
-            "src": "i-mb3",
-            "cap": "Mansoura–Talkha: 19,156 interactions at 0.037 EGP"
-          }
-        },
-        {
-          "tag": "Interaction ads",
-          "title": "Mansoura–Talkha, new design",
-          "heroN": "618",
-          "heroL": "post interactions",
-          "eachV": "0.72 EGP",
-          "eachL": "per interaction",
-          "mini": [
-            [
-              "Spent",
-              "445.21 EGP"
-            ],
-            [
-              "Commission earned",
-              "220,000 EGP"
-            ],
-            [
-              "Land sold",
-              "11M EGP"
-            ],
-            [
-              "Reached",
-              "34,200"
-            ],
-            [
-              "CPC",
-              "1.23 EGP"
-            ]
-          ],
-          "proof": {
-            "src": "i-mb2",
-            "cap": "Mansoura–Talkha new design: 618 interactions at 0.72 EGP"
-          }
+          "exp": "From the Ads Manager report"
         }
       ]
     },
@@ -727,145 +580,174 @@ window.SITE_CONTENT = {
       ]
     },
     {
-      "id": "content",
-      "eyebrow": "Content &amp; community",
-      "title": "A café, a mental health platform and an NGO",
-      "goal": "Three brands needed steady, on-brand content every week, and the café also wanted people through the door.",
-      "plain": "Three very different brands, all posting on a schedule with Arabic captions. For the café I also ran campaigns to get people through the door.",
-      "did": "I planned the content calendars (reels, carousels, photo sets and YouTube videos) for Kapri Cafe, the Medium mental health platform and the Al-Noon Foundation for Family Care.",
-      "pres": "Kapri's December campaigns brought 67 and 90 chats at 2.46 EGP and 6.01 EGP each, and the café reports its income grew about 30% that month. Al-Noon published 18 posts on 5 platforms in two months.",
+      "id": "realestate",
+      "eyebrow": "Real estate",
+      "title": "Real Estate Apartments and Lands",
+      "goal": "A property seller needed real buyer conversations for apartments in Faisal and land in Mansoura–Talkha, not just ad views.",
+      "plain": "People looking for a flat or a plot of land messaged the seller directly. Each conversation cost about 2 EGP.",
+      "did": "I ran message campaigns and engagement campaigns, tried photos against video, and compared people in Mansoura with people across Egypt.",
+      "pres": "Buyers messaged for about 2 EGP a chat. The best campaign started 644 conversations for 1,392 EGP. All four properties sold: 760,000 EGP in commission on 30.8M EGP of apartments and land.",
       "kpis": [
         [
-          "+30%",
-          "café income that month (reported)"
+          "760K EGP",
+          "commission on sold properties"
         ],
         [
-          "2.46 EGP",
-          "cheapest café chat"
+          "1.67 EGP",
+          "cheapest chat"
         ],
         [
-          "18",
-          "posts in two months"
+          "644",
+          "chats in the best campaign"
         ],
         [
-          "5",
-          "platforms covered"
+          "165K",
+          "reached by one ad"
         ]
       ],
       "cover": {
-        "src": "assets/images/cover-kapri.jpg?v=20261122",
-        "alt": "Kapri Café logo - white brush lettering in a coffee-cup ring on dark slate",
-        "chip": "Kapri Café"
+        "src": "assets/images/cover-realestate.jpg?v=20261121",
+        "alt": "Modern residential buildings at dusk with warm windows lighting up",
+        "chip": "644 chats from a single campaign"
       },
       "guide": true,
-      "note": "The posts themselves are in the gallery below.",
+      "note": "Best ad in Mansoura–Talkha reached 165K people for 2,481.68 EGP.",
       "runs": [
         {
           "tag": "Chat ads",
-          "title": "Kapri Cafe, Dec 8",
-          "heroN": "67",
+          "title": "Faisal Apartment, 40 St",
+          "heroN": "644",
           "heroL": "chats started",
-          "eachV": "2.46 EGP",
+          "eachV": "2.16 EGP",
           "eachL": "per chat",
           "mini": [
             [
               "Spent",
-              "165.15 EGP"
+              "1,391.74 EGP"
+            ],
+            [
+              "Commission earned",
+              "110,000 EGP"
+            ],
+            [
+              "Deal closed",
+              "1.1M EGP"
             ],
             [
               "Reached",
-              "6,543"
+              "22,959"
             ],
             [
               "CPC",
-              "1.65 EGP"
+              "1.11 EGP"
             ]
           ],
           "proof": {
-            "src": "i-mb11",
-            "cap": "Kapri Cafe Dec 8: 67 chats at 2.46 EGP"
+            "src": "i-mb8",
+            "cap": "Faisal Apartment, 40 St: 644 chats at 2.16 EGP"
           }
         },
         {
           "tag": "Chat ads",
-          "title": "Kapri Cafe, Dec 19",
-          "heroN": "90",
+          "title": "Faisal Apartment",
+          "heroN": "122",
           "heroL": "chats started",
-          "eachV": "6.01 EGP",
+          "eachV": "1.67 EGP",
           "eachL": "per chat",
           "mini": [
             [
               "Spent",
-              "540.92 EGP"
+              "203.67 EGP"
+            ],
+            [
+              "Commission earned",
+              "70,000 EGP"
+            ],
+            [
+              "Deal closed",
+              "700K EGP"
             ],
             [
               "Reached",
-              "5,413"
+              "6,154"
             ],
             [
               "CPC",
-              "3.42 EGP"
+              "0.91 EGP"
             ]
           ],
           "proof": {
-            "src": "i-mb10",
-            "cap": "Kapri Cafe Dec 19: 90 chats at 6.01 EGP"
+            "src": "i-mb9",
+            "cap": "Faisal Apartment: 122 chats at 1.67 EGP"
           }
-        }
-      ]
-    },
-    {
-      "id": "nefr",
-      "eyebrow": "Clothing brand campaign",
-      "title": "Nefr Story",
-      "goal": "Take a client’s ancient-Egypt-inspired clothing brand from an idea to market on almost no budget.",
-      "plain": "A client’s clothing brand that started as an idea. I took it from idea to market. On a small budget, one ad brought about 1,500 clicks for under 710 EGP.",
-      "did": "The owners had an idea. I set the tee and hoodie prices, planned what to sell and where, set up the Shopify store and cart (Easy Orders) and built the product website. Then I ran the ads and followed up. I also did the content strategy and competitor analysis.",
-      "pres": "One ad reached 32,621 people and brought 1,516 clicks for about 710 EGP, or 0.47 EGP a click.",
-      "kpis": [
-        [
-          "32,621",
-          "people reached"
-        ],
-        [
-          "1,516",
-          "clicks"
-        ],
-        [
-          "0.47 EGP",
-          "cost per click"
-        ]
-      ],
-      "cover": {
-        "src": "assets/images/cover-nefr.jpg?v=20261122",
-        "alt": "Nefr Story logo - gold winged figure with the brand name in English and Arabic",
-        "chip": "Nefr Story"
-      },
-      "guide": true,
-      "note": "These numbers are for the Nefr Afro ad (3.57% click rate). The Instagram 30%-off ad was a different ad, with a 3.46% click rate.",
-      "runs": [
+        },
         {
-          "tag": "Click ads",
-          "title": "Nefr Afro",
-          "heroN": "1,516",
-          "heroL": "link clicks",
-          "eachV": "0.47 EGP",
-          "eachL": "per click",
+          "tag": "Interaction ads",
+          "title": "Mansoura–Talkha",
+          "heroN": "19,156",
+          "heroL": "post interactions",
+          "eachV": "0.037 EGP",
+          "eachL": "per interaction",
           "mini": [
             [
               "Spent",
-              "709.92 EGP"
+              "707.13 EGP"
+            ],
+            [
+              "Commission earned",
+              "360,000 EGP"
+            ],
+            [
+              "Land sold",
+              "18M EGP"
             ],
             [
               "Reached",
-              "32,621"
+              "46,867"
             ],
             [
-              "Click rate",
-              "3.57%"
+              "CPC",
+              "1.56 EGP"
             ]
           ],
-          "exp": "From the Ads Manager report"
+          "proof": {
+            "src": "i-mb3",
+            "cap": "Mansoura–Talkha: 19,156 interactions at 0.037 EGP"
+          }
+        },
+        {
+          "tag": "Interaction ads",
+          "title": "Mansoura–Talkha, new design",
+          "heroN": "618",
+          "heroL": "post interactions",
+          "eachV": "0.72 EGP",
+          "eachL": "per interaction",
+          "mini": [
+            [
+              "Spent",
+              "445.21 EGP"
+            ],
+            [
+              "Commission earned",
+              "220,000 EGP"
+            ],
+            [
+              "Land sold",
+              "11M EGP"
+            ],
+            [
+              "Reached",
+              "34,200"
+            ],
+            [
+              "CPC",
+              "1.23 EGP"
+            ]
+          ],
+          "proof": {
+            "src": "i-mb2",
+            "cap": "Mansoura–Talkha new design: 618 interactions at 0.72 EGP"
+          }
         }
       ]
     }
@@ -1307,7 +1189,7 @@ window.SITE_CONTENT = {
       }
     ],
     "videoTitle": "ALX interview",
-    "videoNoteHtml": "ALX interview. If the player doesn’t load, \u003ca href=\"https://drive.google.com/file/d/1Wv0x3hvg-vOhYCic1y9MMRWo699nI9nZ/view?usp=sharing\" rel=\"noopener\" target=\"_blank\">open it in Google Drive\u003c/a>.",
+    "videoNoteHtml": "ALX interview. If the player doesn’t load, <a href=\"https://drive.google.com/file/d/1Wv0x3hvg-vOhYCic1y9MMRWo699nI9nZ/view?usp=sharing\" rel=\"noopener\" target=\"_blank\">open it in Google Drive</a>.",
     "decks": [
       {
         "tag": "Masterclass · 30 min",
@@ -1503,7 +1385,7 @@ window.SITE_CONTENT = {
     "next": "Next →"
   },
   "shared": {
-    "guideHtml": "\u003cb>Quick guide.\u003c/b> A \u003cb>chat\u003c/b> is someone messaging the business after seeing the ad. \u003cb>Reached\u003c/b> is how many people saw it. \u003cb>CPC\u003c/b> is what one click cost. Lower is better. Tap a card to see the original screenshot.",
+    "guideHtml": "<b>Quick guide.</b> A <b>chat</b> is someone messaging the business after seeing the ad. <b>Reached</b> is how many people saw it. <b>CPC</b> is what one click cost. Lower is better. Tap a card to see the original screenshot.",
     "runsSummary": "The numbers and proof",
     "caseLabel": "Case",
     "storyGoal": "The goal",
