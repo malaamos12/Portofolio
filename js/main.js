@@ -37,14 +37,13 @@
     document.body.classList.add("go");
     if (typeof Jazz !== "undefined") Jazz.start(user);
   }
+  /* Only a manual click on the switch is remembered. Auto-detection never
+     saves, so a shared link to either page always opens. */
   if (isAr) {
-    /* A remembered English choice sends the visitor back to English;
-       otherwise landing on the Arabic page is itself the choice. */
     if (readLang() === "en") {
       location.replace("../" + location.hash);
       return;
     }
-    saveLang("ar");
     boot(false);
   } else {
     const saved = readLang();
@@ -56,7 +55,6 @@
       const browserAr = (
         navigator.languages || [navigator.language || ""]
       ).some((l) => /^ar\b/i.test(l));
-      saveLang(browserAr ? "ar" : "en");
       if (browserAr) {
         location.replace("ar/" + location.hash);
         return;
