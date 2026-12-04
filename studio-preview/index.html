@@ -3935,7 +3935,8 @@ names2.cases = "Case studies";
 icons.cases = icons.content;
 var caseNav = document.createElement("button");
 caseNav.dataset.view = "cases";
-caseNav.textContent = "Case studies";
+caseNav.setAttribute("aria-label", "Case studies");
+caseNav.innerHTML = '<svg viewBox="0 0 24 24">' + icons.content + "</svg><span>Case studies</span>";
 $("#nav").insertBefore(caseNav, $('#nav [data-view="campaigns"]'));
 function currentCasePair() {
   const en = state.content.en.projects[caseIndex];
