@@ -177,12 +177,7 @@ const L = {
 const GN = { Other: "oth" };
 let lang = (() => {
     const q = new URLSearchParams(location.search).get("lang");
-    let st = null;
-    try {
-      const s = JSON.parse(localStorage.getItem("ma_lang") || "null");
-      if (s && Date.now() - s.at < 1209600000) st = s.l;
-    } catch (e) {}
-    return q === "ar" || q === "en" ? q : st === "ar" ? "ar" : "en";
+    return q === "ar" || q === "en" ? q : "en";
   })(),
   type = "all",
   grp = "all",
@@ -455,9 +450,6 @@ function pf() {
 }
 function setLang(l) {
   lang = l;
-  try {
-    localStorage.setItem("ma_lang", JSON.stringify({ l, at: Date.now() }));
-  } catch (e) {}
   document
     .querySelectorAll('a.logo, a[data-k="back"]')
     .forEach((a) => (a.href = l === "ar" ? "ar/" : "./"));
@@ -518,7 +510,9 @@ addEventListener(
 })();
 
 setLang(lang);
-Jazz.init();
+/* music continues only if the visitor had it on (?m=1); nothing is stored. Autoplay may wait for the first tap here. */
+if (new URLSearchParams(location.search).get("m") === "1") Jazz.start(false, true);
+else Jazz.init();
 count(document.getElementById("k1"), T.spend, 2);
 count(document.getElementById("k2"), T.conv, 0);
 count(document.getElementById("k3"), T.eng, 0);

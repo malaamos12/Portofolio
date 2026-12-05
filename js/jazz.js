@@ -1,7 +1,7 @@
 /* ===== background music: soft jazz-style loop generated live with Web Audio (no audio file, no copyright).
    Drop an mp3 you have the rights to next to the pages, named music.mp3 (in assets/audio/, or next to the page), and it plays instead (auto-detected).
    Both pages share one music "session": the report continues the music instead of restarting it. ===== */
-const Jazz = (function () {
+window.Jazz = window.Jazz ? (window.Jazz.rebind(), window.Jazz) : (function () {
   const ROOT = document.documentElement.dataset.root || "",
     FILES = [ROOT + "assets/audio/music.mp3", ROOT + "music.mp3"],
     KEY = "ma_music",
@@ -264,25 +264,10 @@ const Jazz = (function () {
     }
   }
   /* ---- shared state across the two pages ---- */
-  function save() {
-    try {
-      let pos = 0;
-      if (mode === "file" && audio) pos = audio.currentTime;
-      else if (mode === "gen" && ctx)
-        pos = bar0 * 4 * B + Math.max(0, ctx.currentTime - t0);
-      localStorage.setItem(
-        KEY,
-        JSON.stringify({ on: wantOn, pos, mode, at: Date.now() }),
-      );
-    } catch (e) {}
-  }
+  /* Nothing is stored: no localStorage, no cookie. Music choice lives only in this page. */
+  function save() {}
   function load() {
-    try {
-      const s = JSON.parse(localStorage.getItem(KEY) || "null");
-      return s && Date.now() - s.at < 7200000 ? s : null;
-    } catch (e) {
-      return null;
-    }
+    return null;
   }
   function ui() {
     const b = document.getElementById("musicBtn");
@@ -433,10 +418,10 @@ const Jazz = (function () {
       }
     });
   }
-  function start(user) {
+  function start(user, want) {
     if (on || booting || vheld) return;
-    const st = load();
-    wantOn = st ? st.on === true : false;
+    if (want === true) wantOn = true;
+    const st = null;
     if (!wantOn) {
       ui();
       return;
@@ -449,6 +434,15 @@ const Jazz = (function () {
       } catch (e) {}
     }
     begin(st && st.on ? st.pos + (Date.now() - st.at) / 1000 : 0, user);
+  }
+  function stop() {
+    wantOn = false;
+    if (on) {
+      on = false;
+      pauseQuiet();
+      say("release");
+    }
+    ui();
   }
   function pauseNow() {
     clearInterval(fadeT);
@@ -527,7 +521,7 @@ const Jazz = (function () {
         ui();
       }
     };
-  document.addEventListener("visibilitychange", () => {
+  function onVis() {
     if (document.hidden) {
       save();
       if (on) {
@@ -545,23 +539,34 @@ const Jazz = (function () {
         ui();
       }
     }
-  });
-  addEventListener("pagehide", () => {
-    save();
+  }
+  function onHide() {
     if (on || hid) say("release");
-  });
-  addEventListener("pageshow", (e) => {
-    if (e.persisted && wantOn && !on && !held) {
-      start(false);
-    }
-  });
-  setInterval(() => {
-    if (on) save();
-  }, 2000);
-  const btn = document.getElementById("musicBtn");
-  if (btn) btn.addEventListener("click", toggle);
+  }
+  function onShow(e) {
+    if (e.persisted && wantOn && !on && !held) start(false);
+  }
+  function bind() {
+    document.addEventListener("visibilitychange", onVis);
+    addEventListener("pagehide", onHide);
+    addEventListener("pageshow", onShow);
+    const btn = document.getElementById("musicBtn");
+    if (btn) btn.addEventListener("click", toggle);
+  }
+  bind();
+  /* The page was swapped inside the same window (language change): reattach to the new
+     page and keep playing. */
+  function rebind() {
+    pend = null;
+    bind();
+    if (wantOn && !on && !booting && !held && !vheld) armGesture(() => start(true));
+    ui();
+  }
   return {
     start,
+    stop,
+    rebind,
+    isOn: () => on,
     ui,
     videoHold: () => {
       const was = on || booting || !!pend;

@@ -11,57 +11,37 @@
   const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
   root.classList.add("js");
 
-  /* ---------- language memory (14 days) ---------- */
-  const KEY = "ma_lang";
-  const TTL = 14 * 24 * 60 * 60 * 1000;
-  const readLang = () => {
-    try {
-      const s = JSON.parse(localStorage.getItem(KEY) || "null");
-      return s && Date.now() - s.at < TTL ? s.l : null;
-    } catch (e) {
-      return null;
-    }
-  };
-  const saveLang = (l) => {
-    try {
-      localStorage.setItem(KEY, JSON.stringify({ l, at: Date.now() }));
-    } catch (e) {}
-  };
-  /* ---------- language: no gate, small nav switch ---------- */
-  /* First visit follows the browser language. A click on the nav switch is
-     remembered (14 days) and wins over the browser on later visits. */
+  /* ---------- language + music: asked on every visit, nothing stored ---------- */
+  /* js/gate.js shows the entry window (language buttons + music switch). The click
+     on a language button starts the music. The page waits for that choice. */
   $$(".langswitch a[data-lang]").forEach((a) =>
-    a.addEventListener("click", () => saveLang(a.dataset.lang)),
-  );
-  function boot(user) {
-    document.body.classList.add("go");
-    if (typeof Jazz !== "undefined") Jazz.start(user);
-  }
-  /* Only a manual click on the switch is remembered. Auto-detection never
-     saves, so a shared link to either page always opens. */
-  if (isAr) {
-    if (readLang() === "en") {
-      location.replace("../" + location.hash);
-      return;
-    }
-    boot(false);
-  } else {
-    const saved = readLang();
-    if (saved === "ar") {
-      location.replace("ar/" + location.hash);
-      return;
-    }
-    if (saved !== "en") {
-      const browserAr = (
-        navigator.languages || [navigator.language || ""]
-      ).some((l) => /^ar\b/i.test(l));
-      if (browserAr) {
-        location.replace("ar/" + location.hash);
-        return;
+    a.addEventListener("click", (e) => {
+      const l = a.dataset.lang;
+      if (l === (isAr ? "ar" : "en")) return e.preventDefault();
+      if (window.MaGate && MaGate.swap) {
+        e.preventDefault();
+        MaGate.swap(l);
       }
-    }
-    boot(false);
+    }),
+  );
+  /* report links carry the language and, if the music is playing, a hint to continue it */
+  document.addEventListener(
+    "click",
+    (e) => {
+      const a = e.target.closest && e.target.closest('a[href*="campaign_report"]');
+      if (!a || typeof Jazz === "undefined" || !Jazz.isOn()) return;
+      const u = new URL(a.href, location.href);
+      u.searchParams.set("m", "1");
+      a.href = u.href;
+    },
+    true,
+  );
+  function boot() {
+    document.body.classList.add("go");
   }
+  if (window.MaGate && !MaGate.isDone())
+    document.addEventListener("ma-gate-done", boot, { once: true });
+  else boot();
 
   /* ---------- scroll reveals ---------- */
   const revealEls = $$(
