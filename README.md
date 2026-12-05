@@ -12,8 +12,8 @@ A bilingual (English / Egyptian Arabic) portfolio website for a marketing strate
 │   ├── style.css            Styles for the portfolio (colors and fonts are CSS variables at the top)
 │   └── report.css           Styles for the report page
 ├── js/
-│   ├── main.js              Portfolio behavior: language gate, animations, gallery wheel, lightbox
-│   ├── jazz.js              Background music (shared by both pages, keeps playing across them)
+│   ├── main.js              Portfolio behavior: entry window (language + music), animations, gallery wheel, lightbox
+│   ├── jazz.js              Background music (starts on the entry window click; nothing is stored)
 │   ├── report.js            Report page behavior: charts, filters, sortable table
 │   └── report-data.js       The 51 ad records shown in the report
 └── assets/
@@ -54,7 +54,7 @@ python3 -m http.server 8000
 
 ## Notes
 
-- Browsers only allow sound after a user action. The music starts when a visitor chooses a language. On the report page it may wait for the first tap.
+- Browsers only allow sound after a user action. Every visit starts at the entry window (language + music switch, music on by default). Nothing is stored. The music starts on the language click. On the report page it may wait for the first tap.
 - Fonts are self-hosted in `assets/fonts` (Fraunces, Inter, Cairo, Amiri). The page makes no request to Google Fonts and works offline.
 - Analytics is PostHog only (`js/analytics.js`). GoatCounter and Google Ads are not used.
 - A request for `assets/audio/music.mp3` returning 404 in the browser console is expected when no music file is added.
