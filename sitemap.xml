@@ -2,14 +2,20 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://mostafalaa.com/</loc>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mostafalaa.com/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://mostafalaa.com/ar/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mostafalaa.com/" />
   </url>
   <url>
     <loc>https://mostafalaa.com/ar/</loc>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mostafalaa.com/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://mostafalaa.com/ar/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mostafalaa.com/" />
+  </url>
+  <url>
+    <loc>https://mostafalaa.com/campaign_report.html</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
 </urlset>
