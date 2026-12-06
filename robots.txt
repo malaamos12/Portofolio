@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://malaamos12.github.io/Portofolio/sitemap.xml
+Sitemap: https://mostafalaa.com/sitemap.xml
