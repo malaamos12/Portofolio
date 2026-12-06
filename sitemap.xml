@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://malaamos12.github.io/Portofolio/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://malaamos12.github.io/Portofolio/" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://malaamos12.github.io/Portofolio/ar/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://malaamos12.github.io/Portofolio/" />
+    <loc>https://mostafalaa.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mostafalaa.com/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mostafalaa.com/ar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mostafalaa.com/" />
   </url>
   <url>
-    <loc>https://malaamos12.github.io/Portofolio/ar/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://malaamos12.github.io/Portofolio/" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://malaamos12.github.io/Portofolio/ar/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://malaamos12.github.io/Portofolio/" />
+    <loc>https://mostafalaa.com/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mostafalaa.com/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mostafalaa.com/ar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mostafalaa.com/" />
   </url>
 </urlset>
