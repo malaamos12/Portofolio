@@ -1242,6 +1242,24 @@ svg.sax {
   max-width: 34em;
   margin: 0 0 16px;
 }
+.proj .sitelink {
+  display: inline-block;
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--gold-soft);
+  text-decoration: none;
+  border-bottom: 1px solid var(--gold);
+}
+.proj .sitelink:hover {
+  color: var(--gold);
+}
+.run .builddesc {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
 .pdid {
   color: var(--muted);
   max-width: 44em;

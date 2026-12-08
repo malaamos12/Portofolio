@@ -117,6 +117,13 @@ window.SITE_CONTENT = {
         "whoLabel": "Mostafa"
       },
       {
+        "icon": "code",
+        "t": "Websites",
+        "d": "A site that works on a phone: your pages, a dashboard you update yourself, and a contact form that reaches you.",
+        "who": "me",
+        "whoLabel": "Mostafa"
+      },
+      {
         "icon": "training",
         "t": "Training",
         "d": "Workshops and coaching for teams and new marketers.",
@@ -286,7 +293,7 @@ window.SITE_CONTENT = {
   "work": {
     "eyebrow": "Selected work",
     "title": "Case studies.",
-    "sub": "Real campaigns, told as short stories: the goal, what I did, and exactly what came back. Client names are hidden where they must be; every number is from Ads Manager. The full breakdown sits under each story."
+    "sub": "Real work, told as short stories: the goal, what I did, and exactly what came back. Client names are hidden where they must be. Every ad number comes from Ads Manager; the website numbers were counted on the live sites. The full breakdown sits under each story."
   },
   "projects": [
     {
@@ -295,7 +302,7 @@ window.SITE_CONTENT = {
       "title": "Nefr Story",
       "goal": "Take a client’s ancient-Egypt-inspired clothing brand from an idea to market on almost no budget.",
       "plain": "A client’s clothing brand that started as an idea. I took it from idea to market. On a small budget, one ad brought about 1,500 clicks for under 710 EGP.",
-      "did": "The owners had an idea. I set the tee and hoodie prices, planned what to sell and where, set up the Shopify store and cart (Easy Orders) and built the product website. Then I ran the ads and followed up. I also did the content strategy and competitor analysis.",
+      "did": "The owners had an idea. I set the tee and hoodie prices, planned what to sell and where, set up the store and cart on Easy Orders and built the product website. Then I ran the ads and followed up. I also did the content strategy and competitor analysis.",
       "pres": "One ad reached 32,621 people and brought 1,516 clicks for about 710 EGP, or 0.47 EGP a click.",
       "kpis": [
         [
@@ -343,7 +350,12 @@ window.SITE_CONTENT = {
           "exp": "From the Ads Manager report"
         }
       ],
-      "teaser": "A clothing brand that was only an idea, taken to market on a tiny budget. One ad, 1,516 clicks."
+      "teaser": "A clothing brand that was only an idea, taken to market on a tiny budget. One ad, 1,516 clicks.",
+      "web": "The website came with the same job. I built the store on Easy Orders and put the brand on it: the collection laid out so the pieces read like a story rather than a row of products, product pages with sizes and prices, a cart and checkout, delivery to every governorate, a search box, and the policy and FAQ pages. Arabic all the way through, right to left. It is still theirs and still running.",
+      "site": {
+        "url": "https://www.nefrstory.com/",
+        "label": "Visit nefrstory.com"
+      }
     },
     {
       "id": "fitness",
@@ -777,6 +789,118 @@ window.SITE_CONTENT = {
         }
       ],
       "teaser": "644 chats for 1,392 EGP. All four properties sold: 760K EGP commission on 30.8M EGP of apartments and land (client-reported)."
+    },
+    {
+      "id": "elnoon",
+      "eyebrow": "Website build · Non-profit",
+      "title": "Al-Noon Foundation",
+      "goal": "An Egyptian non-profit had years of publications, projects, board members and events, and no website of its own. It needed one place where a reader, a partner or a funder could find all of it, and where the team could add to it without calling me every time.",
+      "plain": "A full Arabic website for مؤسسة النون, live at elnoon.com: publications with the PDF readable inside the page, current projects, the board and the advisory council, events, and a dashboard the team publishes from on its own.",
+      "did": "I built it on Flask: the pages, the database, the admin dashboard and the server it runs on. The team writes and formats articles in the dashboard, uploads the PDF for each publication, and the site shows it in a reader inside the article instead of sending readers to a Drive link. The build was a mix of actual coding and vibe coding: hand-written code where the logic had to be exact, and AI-assisted building where speed mattered more, with everything checked before it went live. I also did the Arabic right-to-left layout, the phone version, the contact form, and the sitemap and page titles that let search engines read the site.",
+      "pres": "The site is live and the team runs it: 86 articles and publications in the sitemap, twelve page templates, and an admin area that is closed to the public and kept out of search. Most of their readers arrive on a phone, so the phone layout came first, not last.",
+      "kpis": [
+        [
+          "12",
+          "page templates"
+        ],
+        [
+          "86",
+          "articles and publications live"
+        ],
+        [
+          "عربي",
+          "the whole site, right to left"
+        ]
+      ],
+      "cover": {
+        "src": "assets/images/cover-elnoon.jpg?v=20261208",
+        "alt": "The Al-Noon Foundation home page: maroon header, Arabic headline in a white card and a photo of schoolchildren",
+        "chip": "Al-Noon, live at elnoon.com"
+      },
+      "buildSummary": "What the site does",
+      "build": [
+        {
+          "tag": "Publishing",
+          "title": "A dashboard the team works from",
+          "d": "Their team logs in, writes an article, formats it with headings, bold, italics, lists and text sizes, and publishes. Drafts and the numbering live in the same place. Nothing on the site waits for me.",
+          "mini": [
+            [
+              "Login",
+              "private, /admin"
+            ],
+            [
+              "Formatting",
+              "headings, bold, lists"
+            ],
+            [
+              "Who publishes",
+              "their team"
+            ]
+          ]
+        },
+        {
+          "tag": "Publications",
+          "title": "The PDF opens inside the page",
+          "d": "Every publication carries its PDF, and the reader opens inside the article, so nobody is sent to a Drive link that can break or stop sharing. Files go up through the dashboard, up to 20 MB. The older Drive links were left exactly as they were.",
+          "mini": [
+            [
+              "Reader",
+              "inside the article"
+            ],
+            [
+              "Upload cap",
+              "20 MB"
+            ],
+            [
+              "Old links",
+              "left alone"
+            ]
+          ]
+        },
+        {
+          "tag": "Design",
+          "title": "Arabic, right to left, on a phone first",
+          "d": "The layout is built right to left from the start rather than flipped afterwards. The header, the publication cards and the article pages were built at phone width first, then widened, because most of their readers arrive on a phone.",
+          "mini": [
+            [
+              "Direction",
+              "right to left"
+            ],
+            [
+              "Checked at",
+              "390 and 320 wide"
+            ],
+            [
+              "Templates",
+              "12"
+            ]
+          ]
+        },
+        {
+          "tag": "Under the hood",
+          "title": "The parts a visitor never sees",
+          "d": "Whatever is written in the dashboard is cleaned on the server before it is saved, so nothing strange reaches the page. The contact form is protected against forged submissions, the site runs on HTTPS with strict security headers, and the sitemap and page titles tell search engines what each page is.",
+          "mini": [
+            [
+              "Server",
+              "Flask behind nginx"
+            ],
+            [
+              "Saved content",
+              "cleaned on the server"
+            ],
+            [
+              "Search engines",
+              "sitemap, titles, descriptions"
+            ]
+          ]
+        }
+      ],
+      "site": {
+        "url": "https://elnoon.com",
+        "label": "Visit elnoon.com"
+      },
+      "teaser": "A full Arabic site for a non-profit: publications, projects, board, events, and a dashboard the team runs itself. Live at elnoon.com."
     }
   ],
   "posts": {
@@ -1317,7 +1441,9 @@ window.SITE_CONTENT = {
     "storyDid": "What I did",
     "storyResult": "The result",
     "viewShot": "View the original screenshot",
-    "reportLink": "See it in the campaign report ↗"
+    "reportLink": "See it in the campaign report ↗",
+    "storyWeb": "The website",
+    "buildSummary": "What the site does"
   },
   "introVideo": {
     "title": "45-second intro",

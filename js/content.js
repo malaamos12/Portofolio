@@ -68,6 +68,7 @@
       '<rect x="7" y="9" width="34" height="24" rx="5"/><path d="M15 17 h18 M15 23 h12"/><path d="M20 33 l-4 7 8 -3"/>',
     photo:
       '<rect x="6" y="14" width="36" height="26" rx="5"/><circle cx="24" cy="27" r="8"/><path d="M16 14 l3 -5 h10 l3 5"/>',
+    code: '<path d="M17 14 L7 24 L17 34"/><path d="M31 14 L41 24 L31 34"/><path d="M27 9 L21 39"/>',
   };
   const icon = (name) =>
     '<svg aria-hidden="true" class="ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 48 48">' +
@@ -163,6 +164,13 @@
         el("h3", null, esc(p.title)),
         el("p", "plain", esc(p.plain))
       );
+      if (p.site) {
+        const sl = el("a", "sitelink", esc(p.site.label) + " ↗");
+        sl.href = p.site.url;
+        sl.target = "_blank";
+        sl.rel = "noopener";
+        txt.append(sl);
+      }
       const cover = el("div", "cover");
       const img = el("img");
       img.alt = p.cover.alt;
@@ -175,12 +183,12 @@
       det.setAttribute("data-set", "");
       det.open = true;
       const sum = el("summary");
-      sum.append(el("span", null, esc(C.shared.runsSummary)));
+      sum.append(el("span", null, esc(p.buildSummary || C.shared.runsSummary)));
       const inner = el("div", "inner");
       if (p.guide) inner.append(el("p", "guide", C.shared.guideHtml));
       if (p.note) inner.append(el("p", "note", esc(p.note)));
       const runs = el("div", "runs");
-      p.runs.forEach((r) => {
+      (p.runs || []).forEach((r) => {
         const card = el("article", "run");
         if (r.star) card.classList.add("star");
         const top = el("div", "run-top");
@@ -226,15 +234,34 @@
         }
         runs.append(card);
       });
+      (p.build || []).forEach((b) => {
+        const card = el("article", "run");
+        const top = el("div", "run-top");
+        top.append(el("span", "tag", esc(b.tag)));
+        card.append(top, el("h4", null, esc(b.title)), el("p", "builddesc", esc(b.d)));
+        if (b.mini) {
+          const dl = el("dl", "mini");
+          dl.style.gridTemplateColumns = "repeat(" + Math.min(b.mini.length, 3) + ",1fr)";
+          b.mini.forEach(([k, v]) => {
+            const cell = el("div", "cell");
+            cell.append(el("dt", null, esc(k)), el("dd", null, esc(v)));
+            dl.append(cell);
+          });
+          card.append(dl);
+        }
+        runs.append(card);
+      });
       inner.append(runs);
       det.append(sum, inner);
       const story = el("div", "story");
-      [
+      const storyItems = [
         [C.shared.storyGoal, p.goal],
         [C.shared.storyDid, p.did],
-        [C.shared.storyResult, p.pres],
-      ].forEach(([lb, v], i) => {
-        const st = el("div", i === 2 ? "st res" : "st");
+      ];
+      if (p.web) storyItems.push([p.webTitle || C.shared.storyWeb, p.web]);
+      storyItems.push([C.shared.storyResult, p.pres]);
+      storyItems.forEach(([lb, v], i) => {
+        const st = el("div", i === storyItems.length - 1 ? "st res" : "st");
         st.append(el("b", null, esc(lb)), el("p", null, esc(v)));
         story.append(st);
       });
