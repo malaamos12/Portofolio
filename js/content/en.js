@@ -358,6 +358,118 @@ window.SITE_CONTENT = {
       }
     },
     {
+      "id": "elnoon",
+      "eyebrow": "Website build · Non-profit",
+      "title": "Al-Noon Foundation",
+      "goal": "An Egyptian non-profit had years of publications, projects, board members and events, and no website of its own. It needed one place where a reader, a partner or a funder could find all of it, and where the team could add to it without calling me every time.",
+      "plain": "A full Arabic website for مؤسسة النون, live at elnoon.com: publications with the PDF readable inside the page, current projects, the board and the advisory council, events, and a dashboard the team publishes from on its own.",
+      "did": "I built it on Flask: the pages, the database, the admin dashboard and the server it runs on. The team writes and formats articles in the dashboard, uploads the PDF for each publication, and the site shows it in a reader inside the article instead of sending readers to a Drive link. The build was a mix of actual coding and vibe coding: hand-written code where the logic had to be exact, and vibe coding for the parts where speed mattered more. Everything was checked before it went live. I also did the Arabic right-to-left layout, the phone version, the contact form, and the sitemap and page titles that let search engines read the site.",
+      "pres": "The site is live and the team runs it: 86 articles and publications in the sitemap, twelve page templates, and an admin area that is closed to the public and kept out of search. Most of their readers arrive on a phone, so the phone layout came first, not last.",
+      "kpis": [
+        [
+          "12",
+          "page templates"
+        ],
+        [
+          "86",
+          "articles and publications live"
+        ],
+        [
+          "عربي",
+          "the whole site, right to left"
+        ]
+      ],
+      "cover": {
+        "src": "assets/images/cover-elnoon.jpg?v=20261208",
+        "alt": "The Al-Noon Foundation home page: maroon header, Arabic headline in a white card and a photo of schoolchildren",
+        "chip": "Al-Noon, live at elnoon.com"
+      },
+      "buildSummary": "What the site does",
+      "build": [
+        {
+          "tag": "Publishing",
+          "title": "A dashboard the team works from",
+          "d": "Their team logs in, writes an article, formats it with headings, bold, italics, lists and text sizes, and publishes. Drafts and the numbering live in the same place. Nothing on the site waits for me.",
+          "mini": [
+            [
+              "Login",
+              "private, /admin"
+            ],
+            [
+              "Formatting",
+              "headings, bold, lists"
+            ],
+            [
+              "Who publishes",
+              "their team"
+            ]
+          ]
+        },
+        {
+          "tag": "Publications",
+          "title": "The PDF opens inside the page",
+          "d": "Every publication carries its PDF, and the reader opens inside the article, so nobody is sent to a Drive link that can break or stop sharing. Files go up through the dashboard, up to 20 MB. The older Drive links were left exactly as they were.",
+          "mini": [
+            [
+              "Reader",
+              "inside the article"
+            ],
+            [
+              "Upload cap",
+              "20 MB"
+            ],
+            [
+              "Old links",
+              "left alone"
+            ]
+          ]
+        },
+        {
+          "tag": "Design",
+          "title": "Arabic, right to left, on a phone first",
+          "d": "The layout is built right to left from the start rather than flipped afterwards. The header, the publication cards and the article pages were built at phone width first, then widened, because most of their readers arrive on a phone.",
+          "mini": [
+            [
+              "Direction",
+              "right to left"
+            ],
+            [
+              "Checked at",
+              "390 and 320 wide"
+            ],
+            [
+              "Templates",
+              "12"
+            ]
+          ]
+        },
+        {
+          "tag": "Under the hood",
+          "title": "The parts a visitor never sees",
+          "d": "Whatever is written in the dashboard is cleaned on the server before it is saved, so nothing strange reaches the page. The contact form is protected against forged submissions, the site runs on HTTPS with strict security headers, and the sitemap and page titles tell search engines what each page is.",
+          "mini": [
+            [
+              "Server",
+              "Flask behind nginx"
+            ],
+            [
+              "Saved content",
+              "cleaned on the server"
+            ],
+            [
+              "Search engines",
+              "sitemap, titles, descriptions"
+            ]
+          ]
+        }
+      ],
+      "site": {
+        "url": "https://elnoon.com",
+        "label": "Visit elnoon.com"
+      },
+      "teaser": "A full Arabic site for a non-profit: publications, projects, board, events, and a dashboard the team runs itself. Live at elnoon.com."
+    },
+    {
       "id": "fitness",
       "eyebrow": "Fitness &amp; wellness",
       "title": "Five trainers, one retreat, one question",
@@ -789,118 +901,6 @@ window.SITE_CONTENT = {
         }
       ],
       "teaser": "644 chats for 1,392 EGP. All four properties sold: 760K EGP commission on 30.8M EGP of apartments and land (client-reported)."
-    },
-    {
-      "id": "elnoon",
-      "eyebrow": "Website build · Non-profit",
-      "title": "Al-Noon Foundation",
-      "goal": "An Egyptian non-profit had years of publications, projects, board members and events, and no website of its own. It needed one place where a reader, a partner or a funder could find all of it, and where the team could add to it without calling me every time.",
-      "plain": "A full Arabic website for مؤسسة النون, live at elnoon.com: publications with the PDF readable inside the page, current projects, the board and the advisory council, events, and a dashboard the team publishes from on its own.",
-      "did": "I built it on Flask: the pages, the database, the admin dashboard and the server it runs on. The team writes and formats articles in the dashboard, uploads the PDF for each publication, and the site shows it in a reader inside the article instead of sending readers to a Drive link. The build was a mix of actual coding and vibe coding: hand-written code where the logic had to be exact, and vibe coding for the parts where speed mattered more. Everything was checked before it went live. I also did the Arabic right-to-left layout, the phone version, the contact form, and the sitemap and page titles that let search engines read the site.",
-      "pres": "The site is live and the team runs it: 86 articles and publications in the sitemap, twelve page templates, and an admin area that is closed to the public and kept out of search. Most of their readers arrive on a phone, so the phone layout came first, not last.",
-      "kpis": [
-        [
-          "12",
-          "page templates"
-        ],
-        [
-          "86",
-          "articles and publications live"
-        ],
-        [
-          "عربي",
-          "the whole site, right to left"
-        ]
-      ],
-      "cover": {
-        "src": "assets/images/cover-elnoon.jpg?v=20261208",
-        "alt": "The Al-Noon Foundation home page: maroon header, Arabic headline in a white card and a photo of schoolchildren",
-        "chip": "Al-Noon, live at elnoon.com"
-      },
-      "buildSummary": "What the site does",
-      "build": [
-        {
-          "tag": "Publishing",
-          "title": "A dashboard the team works from",
-          "d": "Their team logs in, writes an article, formats it with headings, bold, italics, lists and text sizes, and publishes. Drafts and the numbering live in the same place. Nothing on the site waits for me.",
-          "mini": [
-            [
-              "Login",
-              "private, /admin"
-            ],
-            [
-              "Formatting",
-              "headings, bold, lists"
-            ],
-            [
-              "Who publishes",
-              "their team"
-            ]
-          ]
-        },
-        {
-          "tag": "Publications",
-          "title": "The PDF opens inside the page",
-          "d": "Every publication carries its PDF, and the reader opens inside the article, so nobody is sent to a Drive link that can break or stop sharing. Files go up through the dashboard, up to 20 MB. The older Drive links were left exactly as they were.",
-          "mini": [
-            [
-              "Reader",
-              "inside the article"
-            ],
-            [
-              "Upload cap",
-              "20 MB"
-            ],
-            [
-              "Old links",
-              "left alone"
-            ]
-          ]
-        },
-        {
-          "tag": "Design",
-          "title": "Arabic, right to left, on a phone first",
-          "d": "The layout is built right to left from the start rather than flipped afterwards. The header, the publication cards and the article pages were built at phone width first, then widened, because most of their readers arrive on a phone.",
-          "mini": [
-            [
-              "Direction",
-              "right to left"
-            ],
-            [
-              "Checked at",
-              "390 and 320 wide"
-            ],
-            [
-              "Templates",
-              "12"
-            ]
-          ]
-        },
-        {
-          "tag": "Under the hood",
-          "title": "The parts a visitor never sees",
-          "d": "Whatever is written in the dashboard is cleaned on the server before it is saved, so nothing strange reaches the page. The contact form is protected against forged submissions, the site runs on HTTPS with strict security headers, and the sitemap and page titles tell search engines what each page is.",
-          "mini": [
-            [
-              "Server",
-              "Flask behind nginx"
-            ],
-            [
-              "Saved content",
-              "cleaned on the server"
-            ],
-            [
-              "Search engines",
-              "sitemap, titles, descriptions"
-            ]
-          ]
-        }
-      ],
-      "site": {
-        "url": "https://elnoon.com",
-        "label": "Visit elnoon.com"
-      },
-      "teaser": "A full Arabic site for a non-profit: publications, projects, board, events, and a dashboard the team runs itself. Live at elnoon.com."
     }
   ],
   "posts": {
