@@ -202,7 +202,7 @@
         each.append(el("b", null, esc(r.eachV)), document.createTextNode(" "), el("span", null, esc(r.eachL)));
         card.append(each);
         const dl = el("dl", "mini");
-        dl.style.gridTemplateColumns = "repeat(" + Math.min(r.mini.length, 3) + ",1fr)";
+        dl.dataset.cols = String(Math.min(r.mini.length, 3));
         r.mini.forEach(([k, v]) => {
           const cell = el("div", "cell");
           cell.append(el("dt", null, esc(k)), el("dd", null, esc(v)));
@@ -241,7 +241,7 @@
         card.append(top, el("h4", null, esc(b.title)), el("p", "builddesc", esc(b.d)));
         if (b.mini) {
           const dl = el("dl", "mini");
-          dl.style.gridTemplateColumns = "repeat(" + Math.min(b.mini.length, 3) + ",1fr)";
+          dl.dataset.cols = String(Math.min(b.mini.length, 3));
           b.mini.forEach(([k, v]) => {
             const cell = el("div", "cell");
             cell.append(el("dt", null, esc(k)), el("dd", null, esc(v)));
