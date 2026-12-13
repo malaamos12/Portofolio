@@ -1,19 +1,31 @@
-/* Entry window: language + music, asked on every visit.
-   Nothing is stored. No localStorage, no cookie. A reload starts at this window again.
-   The click on a language button is the gesture that starts the music, so the music
-   begins on that click. Choosing the other language swaps the page inside the same
-   document (no reload), so the playing music is not cut and no second tap is needed. */
+/* Entry window: language + music, asked on the first visit only.
+   The choice is kept in localStorage (two short flags, no cookie, nothing sent
+   anywhere), so a returning visitor lands straight on their language with their
+   music choice applied, and the floating music button still turns it on or off
+   at any time. The click on a language button is the gesture that starts the
+   music. Choosing the other language swaps the page inside the same document
+   (no reload), so the playing music is not cut and no second tap is needed. */
 (function () {
   "use strict";
   var d = document,
     root = d.documentElement,
     pageLang = root.lang === "ar" ? "ar" : "en",
     base = root.dataset.root || "";
-  /* clean up anything an older version of the site stored */
-  try {
-    localStorage.removeItem("ma_lang");
-    localStorage.removeItem("ma_music");
-  } catch (e) {}
+  var KEY_LANG = "ma_lang",
+    KEY_MUSIC = "ma_music";
+  function keep() {
+    try {
+      localStorage.setItem(KEY_LANG, state.lang);
+      localStorage.setItem(KEY_MUSIC, state.music ? "1" : "0");
+    } catch (e) {}
+  }
+  function kept() {
+    try {
+      return { lang: localStorage.getItem(KEY_LANG), music: localStorage.getItem(KEY_MUSIC) };
+    } catch (e) {
+      return {};
+    }
+  }
 
   var state = { done: false, lang: pageLang, music: true };
   var carried = window.__maGate;
@@ -30,6 +42,8 @@
 
   /* Move to the other language page inside this same document, keeping the music. */
   function swap(lang) {
+    state.lang = lang;
+    keep();
     var url = new URL(base + (lang === "ar" ? "ar/" : ""), location.href);
     url.hash = location.hash;
     return fetch(url.href, { cache: "no-cache" })
@@ -61,6 +75,22 @@
   if (carried && carried.lang === pageLang) {
     state.music = carried.music;
     state.done = true;
+    return;
+  }
+
+  /* Returning visitor: the language and music were chosen before, so no window.
+     If the music was on, Jazz arms itself on the first tap (browsers do not let a
+     page start sound without one) and the floating button is always there. */
+  var was = kept();
+  if (was.lang === "ar" || was.lang === "en") {
+    state.lang = was.lang;
+    state.music = was.music !== "0";
+    state.done = true;
+    if (typeof Jazz !== "undefined") {
+      if (state.music) Jazz.start(false, true);
+      else Jazz.stop();
+    }
+    if (state.lang !== pageLang) swap(state.lang);
     return;
   }
 
@@ -106,12 +136,14 @@
     sw.addEventListener("click", function () {
       state.music = !state.music;
       paint();
+      keep();
     });
 
     g.querySelectorAll(".gate-lang").forEach(function (b) {
       b.addEventListener("click", function () {
         var lang = b.dataset.lang;
         state.lang = lang;
+        keep();
         /* start the music right here, on the click */
         if (typeof Jazz !== "undefined") {
           if (state.music) Jazz.start(true, true);
@@ -129,7 +161,9 @@
        language of this page, music off. Nothing is stored. */
     function dismiss() {
       state.music = false;
+      state.lang = pageLang;
       if (typeof Jazz !== "undefined") Jazz.stop();
+      keep();
       finish();
     }
     g.addEventListener("click", function (e) {

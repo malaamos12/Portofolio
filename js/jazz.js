@@ -264,10 +264,19 @@ window.Jazz = window.Jazz ? (window.Jazz.rebind(), window.Jazz) : (function () {
     }
   }
   /* ---- shared state across the two pages ---- */
-  /* Nothing is stored: no localStorage, no cookie. Music choice lives only in this page. */
-  function save() {}
+  /* The music choice is kept in localStorage (one flag, no cookie, nothing sent
+     anywhere) so a returning visitor gets the same page they left. */
+  function save() {
+    try {
+      localStorage.setItem(KEY, on || wantOn ? "1" : "0");
+    } catch (e) {}
+  }
   function load() {
-    return null;
+    try {
+      return localStorage.getItem(KEY);
+    } catch (e) {
+      return null;
+    }
   }
   function ui() {
     const b = document.getElementById("musicBtn");
@@ -442,6 +451,7 @@ window.Jazz = window.Jazz ? (window.Jazz.rebind(), window.Jazz) : (function () {
       pauseQuiet();
       say("release");
     }
+    save();
     ui();
   }
   function pauseNow() {
@@ -552,6 +562,13 @@ window.Jazz = window.Jazz ? (window.Jazz.rebind(), window.Jazz) : (function () {
     addEventListener("pageshow", onShow);
     const btn = document.getElementById("musicBtn");
     if (btn) btn.addEventListener("click", toggle);
+    /* Returning visitor whose last choice was music on: keep it on, starting on
+       the first tap because a page may not play sound on its own. */
+    if (load() === "1" && !(window.MaGate && !window.MaGate.isDone())) {
+      wantOn = true;
+      ui();
+      if (!on && !booting && !pend) armGesture(() => start(true));
+    }
   }
   bind();
   /* The page was swapped inside the same window (language change): reattach to the new
