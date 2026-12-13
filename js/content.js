@@ -514,16 +514,31 @@
       f.append(l, i);
       return f;
     };
+    /* Defaults: the field he actually works in most (fitness), so the first
+       numbers a visitor sees are close to his own 7x case, not the extreme
+       end of the benchmark ranges. Nothing here changes the model. */
+    const defInd = K.industries.find((i) => i.id === K.defaultIndustry) || K.industries[0];
+    const digits = (v) =>
+      C.lang === "ar" ? String(v).replace(/\d/g, (d) => "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[+d]) : String(v);
     inputs.append(
       sel("c-ind", K.fields.industry, K.industries),
       sel("c-cty", K.fields.country, K.countries),
       sel("c-obj", K.fields.objective, K.objectives),
-      inp("c-b", K.fields.budget, "10000"),
-      inp("c-v", K.fields.price, String((K.industries[0] && K.industries[0].price) || 2000))
+      inp("c-b", K.fields.budget, digits("10000")),
+      inp("c-v", K.fields.price, digits(String((defInd && defInd.price) || 2000)))
     );
+    inputs.querySelector("select#c-ind").value = defInd.id;
     const ass = el("div", "assumps");
     const out = el("div", "out");
     out.setAttribute("aria-live", "polite");
+    /* The one line that has to be read before the numbers: these are market
+       averages, not his results. It sits directly above the output grid. */
+    const avg = el("p", "calcavg");
+    avg.append(
+      el("b", null, esc(K.avgLabel || "")),
+      el("span", null, esc(K.avgSub || ""))
+    );
+    out.append(avg);
     const cells = {};
     [
       ["results", K.out.results],
@@ -543,25 +558,20 @@
     cr.append(inputs, ass, out);
     box.append(cl, cr);
 
+    const ascii = (v) =>
+      String(v)
+        .replace(/[\u0660-\u0669]/g, (d) => "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669".indexOf(d))
+        .replace(/[\u06F0-\u06F9]/g, (d) => "\u06F0\u06F1\u06F2\u06F3\u06F4\u06F5\u06F6\u06F7\u06F8\u06F9".indexOf(d));
     const num = (elm) => {
-      const n = parseFloat(String(elm.value).replace(/[^\d.]/g, ""));
+      const n = parseFloat(ascii(elm.value).replace(/[^\d.]/g, ""));
       return isFinite(n) ? n : 0;
     };
     const fmt = (n, d = 0) =>
       n.toLocaleString(C.lang === "ar" ? "ar-EG" : "en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
-    const cur = { results: 0, cust: 0, rev: 0, cpa: 0, roas: 0, roi: 0 };
-    function tween(k, to, d, suffix) {
-      const from = cur[k];
-      cur[k] = to;
-      const render = (v) => (cells[k].b.textContent = fmt(v, d) + (suffix || ""));
-      if (rm) return render(to);
-      const t0 = performance.now();
-      (function s(t) {
-        const p = Math.min((t - t0) / 600, 1),
-          e = 1 - Math.pow(1 - p, 3);
-        render(from + (to - from) * e);
-        if (p < 1) requestAnimationFrame(s);
-      })(t0);
+    /* Numbers are written straight to their final value: a visitor who looks
+       for a second must never read a half-counted figure. */
+    function put(k, to, d, suffix) {
+      cells[k].b.textContent = fmt(to, d) + (suffix || "");
     }
     function run() {
       const ind = K.industries.find((i) => i.id === $("#c-ind").value) || K.industries[0];
@@ -614,16 +624,16 @@
       mk(K.assumed);
       mk(costLabel + ": " + r2(cost) + (C.lang === "ar" ? "\u00a0جنيه (" : "\u00a0EGP (") + K.range + " " + r2(costLo) + "–" + r2(costHi) + ")");
       if (convLabel) mk(convLabel + ": " + fmt(conv, conv < 10 ? 2 : 0) + (C.lang === "ar" ? "٪" : "%") + " (" + K.range + " " + fmt(convLo, convLo < 10 ? 1 : 0) + "–" + fmt(convHi, convHi < 10 ? 1 : 0) + (C.lang === "ar" ? "٪)" : "%)"));
-      tween("results", results, 0);
-      tween("cust", cust, cust < 10 ? 1 : 0);
-      tween("rev", rev, 0);
-      tween("cpa", cpa, 0);
-      tween("roas", roas, 1, "×");
-      tween("roi", roi * 100, 0, C.lang === "ar" ? "٪" : "%");
+      put("results", results, 0);
+      put("cust", cust, cust < 10 ? 1 : 0);
+      put("rev", rev, 0);
+      put("cpa", cpa, 0);
+      put("roas", roas, 1, "×");
+      put("roi", roi * 100, 0, C.lang === "ar" ? "٪" : "%");
     }
     $("#c-ind").addEventListener("input", () => {
       const ind = K.industries.find((i) => i.id === $("#c-ind").value);
-      if (ind && ind.price) $("#c-v").value = ind.price;
+      if (ind && ind.price) $("#c-v").value = digits(ind.price);
       run();
     });
     ["c-cty", "c-obj", "c-b", "c-v"].forEach((id) =>
@@ -774,25 +784,39 @@
   var map = {};
   links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
   var secs = Array.prototype.slice.call(document.querySelectorAll('main section[id], body > section.contact[id]'));
-  var visible = new Set();
-  var spy = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { e.isIntersecting ? visible.add(e.target) : visible.delete(e.target); });
-    var current = secs.filter(function (s) { return visible.has(s); })[0];
-    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2 && secs.length) current = secs[secs.length - 1]; /* page bottom: last section (Contact) wins */
-    if (!current) return; /* between sections: keep the last highlight */
+  /* Highlight = the last section whose top has passed the header line.
+     A scroll-position read is deterministic; the old intersection band picked
+     whichever section happened to be in DOM order, and the studio block
+     reorders sections, so the wrong link lit up. */
+  function spy() {
+    var line = (document.querySelector('header.nav') || {}).offsetHeight || 64;
+    line += 96; /* a little below the sticky header */
+    var current = secs[0];
+    secs.forEach(function (s) {
+      if (s.getBoundingClientRect().top <= line) current = s;
+    });
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2 && secs.length) {
+      current = secs[secs.length - 1]; /* page bottom: Contact wins */
+    }
+    if (!current) return;
     links.forEach(function (a) { a.classList.remove('on'); });
     var a = map[current.id];
-    if (a) { a.classList.add('on'); var nv = a.closest('nav'); if (nv && nv.scrollWidth > nv.clientWidth) { var r = a.getBoundingClientRect(), nr = nv.getBoundingClientRect(); nv.scrollLeft += (r.left + r.width / 2) - (nr.left + nr.width / 2); } }
-  }, { rootMargin: '-10% 0px -85% 0px' });
-  secs.forEach(function (s) { spy.observe(s); });
-  window.addEventListener('scroll', function () {
-    /* IO only fires on intersection changes; at the page bottom force the last section (Contact) */
-    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2 && secs.length) {
-      links.forEach(function (a) { a.classList.remove('on'); });
-      var a = map[secs[secs.length - 1].id];
-      if (a) a.classList.add('on');
+    if (!a) return;
+    a.classList.add('on');
+    var nv = a.closest('nav');
+    if (nv && nv.scrollWidth > nv.clientWidth) {
+      var r = a.getBoundingClientRect(), nr = nv.getBoundingClientRect();
+      nv.scrollLeft += (r.left + r.width / 2) - (nr.left + nr.width / 2);
     }
+  }
+  var spyTick = false;
+  window.addEventListener('scroll', function () {
+    if (spyTick) return;
+    spyTick = true;
+    requestAnimationFrame(function () { spy(); spyTick = false; });
   }, { passive: true });
+  window.addEventListener('resize', spy);
+  spy();
   var rv = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); }

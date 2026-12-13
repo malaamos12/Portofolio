@@ -8,6 +8,35 @@
   var KEY = "phc_qLmboB8QBtGu9nRg9CzbdUgTarw7YHr92CS3PvQFT4bi";
   var HOST = "https://us.i.posthog.com/i/v0/e/";
   var q = new URLSearchParams(location.search);
+  var ar = document.documentElement.lang === "ar";
+  /* The visitor's own switch, next to the privacy note in the footer. Off means
+     nothing is sent, now or on the next page. */
+  var OFF = false;
+  try {
+    OFF = localStorage.getItem("ph_optout") === "1";
+  } catch (e) {}
+  function setOff(v) {
+    OFF = !!v;
+    try {
+      if (OFF) localStorage.setItem("ph_optout", "1");
+      else localStorage.removeItem("ph_optout");
+    } catch (e) {}
+  }
+  (function wireToggle() {
+    var b = document.getElementById("phToggle");
+    if (!b) return;
+    function paint() {
+      b.setAttribute("aria-pressed", OFF ? "true" : "false");
+      b.textContent = OFF
+        ? (ar ? "شغّل عدّ الزيارات" : "Turn visit counting on")
+        : (ar ? "اقفل عدّ الزيارات" : "Turn visit counting off");
+    }
+    b.addEventListener("click", function () {
+      setOff(!OFF);
+      paint();
+    });
+    paint();
+  })();
   try {
     if (q.get("notrack") === "1") localStorage.setItem("ph_ignore", "1");
     if (q.get("track") === "1") localStorage.removeItem("ph_ignore");
@@ -49,6 +78,7 @@
     };
   }
   function send(event, props) {
+    if (OFF) return;
     var p = base();
     for (var k in props) p[k] = props[k];
     var body = JSON.stringify({ api_key: KEY, event: event, distinct_id: sid, properties: p, timestamp: new Date().toISOString() });
@@ -81,13 +111,18 @@
     var el = document.getElementById(id);
     return el && el.options ? el.options[el.selectedIndex].text : el ? el.value : "";
   }
+  function ascii(v) {
+    return String(v)
+      .replace(/[\u0660-\u0669]/g, function (d) { return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669".indexOf(d); })
+      .replace(/[\u06F0-\u06F9]/g, function (d) { return "\u06F0\u06F1\u06F2\u06F3\u06F4\u06F5\u06F6\u06F7\u06F8\u06F9".indexOf(d); });
+  }
   function inputs() {
     return {
       industry: val(ids.industry), industry_label: label(ids.industry),
       country: val(ids.country), country_label: label(ids.country),
       objective: val(ids.objective),
-      budget: parseFloat(String(val(ids.budget)).replace(/[^\d.]/g, "")) || 0,
-      price: parseFloat(String(val(ids.price)).replace(/[^\d.]/g, "")) || 0
+      budget: parseFloat(ascii(val(ids.budget)).replace(/[^\d.]/g, "")) || 0,
+      price: parseFloat(ascii(val(ids.price)).replace(/[^\d.]/g, "")) || 0
     };
   }
   function outputs() {

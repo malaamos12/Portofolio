@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found | Mostafa Alaa</title>
+    <meta name="robots" content="noindex, follow" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+    <style>
+      :root {
+        --bg: #0b0b0c;
+        --surface: #151517;
+        --line: #2a2a2d;
+        --text: #ede9df;
+        --muted: #a8a498;
+        --gold: #c9a24b;
+        --gold-soft: #e2c77f;
+        --font-head: "Fraunces", Georgia, "Times New Roman", serif;
+        --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 32px 22px;
+        background:
+          radial-gradient(60% 50% at 15% 0%, rgba(201, 162, 75, 0.18), transparent 70%),
+          var(--bg);
+        color: var(--text);
+        font: 400 1.0625rem/1.6 var(--font-body);
+      }
+      main {
+        width: min(680px, 100%);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: clamp(26px, 5vw, 46px);
+        background: var(--surface);
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font: 700 1.15rem var(--font-head);
+        color: var(--text);
+        text-decoration: none;
+      }
+      .logo b { color: var(--gold); }
+      .code {
+        margin: 26px 0 6px;
+        font: 700 clamp(3.2rem, 12vw, 5rem)/1 var(--font-head);
+        color: var(--gold);
+      }
+      h1 {
+        margin: 0 0 10px;
+        font: 700 clamp(1.5rem, 4.4vw, 2.1rem)/1.2 var(--font-head);
+      }
+      p { margin: 0 0 10px; color: var(--muted); }
+      .ar {
+        margin-top: 26px;
+        padding-top: 22px;
+        border-top: 1px solid var(--line);
+        direction: rtl;
+        text-align: right;
+        font-family: var(--font-body);
+      }
+      .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+      .btn {
+        display: inline-block;
+        padding: 12px 22px;
+        border-radius: 999px;
+        border: 1.5px solid var(--gold);
+        color: var(--gold);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+      .btn.pri { background: var(--gold); color: #111; }
+      .btn:hover { background: rgba(201, 162, 75, 0.14); color: var(--gold-soft); }
+      .btn.pri:hover { background: var(--gold-soft); color: #111; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="logo" href="/">Mostafa <b>Alaa</b></a>
+      <p class="code">404</p>
+      <h1>This page doesn&rsquo;t exist.</h1>
+      <p>
+        The link may be old, or the address may have a typo. Everything worth
+        reading is one click away: the case studies, the ad cost calculator and
+        the campaign report.
+      </p>
+      <div class="cta">
+        <a class="btn pri" href="/">Back to the home page</a>
+        <a class="btn" href="/#work">See the work</a>
+      </div>
+      <div class="ar" lang="ar" dir="rtl">
+        <h1>الصفحة دي مش موجودة.</h1>
+        <p>
+          يمكن اللينك قديم، أو العنوان فيه غلطة. كل حاجة تستاهل تتشاف على بُعد
+          ضغطة: قصص الشغل، وحاسبة تكلفة الإعلانات، وتقرير الحملات.
+        </p>
+        <div class="cta" style="justify-content: flex-start">
+          <a class="btn pri" href="/ar/">الصفحة الرئيسية</a>
+          <a class="btn" href="/ar/#work">شوف الشغل</a>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

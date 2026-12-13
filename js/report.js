@@ -11,7 +11,7 @@ const L = {
     k4: "Ad-level reach (summed, not unique people)",
     k5: "Tracked sales + commission (EGP)",
     k6: "ROAS on tracked sales and commission",
-    knote: "ROAS = 922,000 EGP tracked sales and commission ÷ 25,877 EGP ad spend (trainers’ account export 23,129 + real-estate campaigns 2,748). Sales are client-reported; spend is from Ads Manager.",
+    knote: "ROAS = 922,000 EGP tracked sales and commission ÷ 25,877 EGP ad spend. That spend is the 51 trainer ads in this export (23,129 EGP) plus the four real-estate campaigns (2,748 EGP): 23,129 + 2,748 = 25,877. Sales are client-reported; spend is from Ads Manager.",
     e1: "Best value",
     h2a: "Cheapest chats",
     s1: "Ads that started 10 or more chats, ranked by cost per chat. Lower is better.",
@@ -98,7 +98,7 @@ const L = {
     k4: "الوصول (مجموع كل إعلان، مش ناس مختلفة)",
     k5: "مبيعات وعمولات متسجلة (جنيه)",
     k6: "العائد على الإنفاق الإعلاني للمبيعات والعمولات المتسجلة",
-    knote: "العائد على الإنفاق الإعلاني = ٩٢٢٬٠٠٠ جنيه مبيعات وعمولات متسجلة ÷ ٢٥٬٨٧٧ جنيه مصروف إعلانات (حساب المدربين ٢٣٬١٢٩ + حملات العقارات ٢٬٧٤٨). المبيعات من كلام العميل، والمصروف من مدير إعلانات ميتا.",
+    knote: "العائد على الإنفاق الإعلاني = ٩٢٢٬٠٠٠ جنيه مبيعات وعمولات متسجلة ÷ ٢٥٬٨٧٧ جنيه مصروف إعلانات. المصروف ده = الـ٥١ إعلان بتاع المدربين في الملف (٢٣٬١٢٩ جنيه) + حملات العقارات الأربعة (٢٬٧٤٨ جنيه): ٢٣٬١٢٩ + ٢٬٧٤٨ = ٢٥٬٨٧٧. المبيعات من كلام العميل، والمصروف من مدير إعلانات ميتا.",
     e1: "أحسن قيمة",
     h2a: "أرخص المحادثات",
     s1: "إعلانات جابت ١٠ محادثات أو أكتر، مترتبة بتكلفة المحادثة. كل ما قلّت كان أحسن.",
@@ -247,18 +247,9 @@ const gname = (g) =>
       : g;
 const COL = ["#C9A24B", "#E2C77F", "#9A7B2F", "#8a7a55", "#6b624a", "#4d4739"];
 function count(el, t, dec) {
-  const rm = matchMedia("(prefers-reduced-motion:reduce)").matches;
-  if (rm) {
-    el.textContent = f(t, dec);
-    return;
-  }
-  let s = null;
-  (function st(ts) {
-    s = s || ts;
-    const p = Math.min((ts - s) / 1500, 1);
-    el.textContent = f(t * (1 - Math.pow(1 - p, 3)), dec);
-    if (p < 1) requestAnimationFrame(st);
-  })(performance.now());
+  /* Written at its real value immediately: a count-up from zero showed wrong
+     figures to anyone who looked while it was still running. */
+  el.textContent = f(t, dec);
 }
 function texts() {
   const l = L[lang];

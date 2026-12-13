@@ -42,6 +42,11 @@
   if (window.MaGate && !MaGate.isDone())
     document.addEventListener("ma-gate-done", boot, { once: true });
   else boot();
+  /* safety: the hero copy is only visible once .go is set, so set it even if
+     the gate script fails to report back */
+  setTimeout(() => {
+    if (!document.body.classList.contains("go")) boot();
+  }, 1500);
 
   /* ---------- scroll reveals ---------- */
   const revealEls = $$(
@@ -135,24 +140,11 @@
       }) +
       (el.dataset.suf || "");
   };
-  const counters = new IntersectionObserver(
-    (es) =>
-      es.forEach((e) => {
-        if (!e.isIntersecting) return;
-        counters.unobserve(e.target);
-        const el = e.target;
-        const to = +el.dataset.count;
-        if (rm) return fmt(el, to);
-        const t0 = performance.now();
-        (function step(t) {
-          const p = Math.min((t - t0) / 1500, 1);
-          fmt(el, to * (1 - Math.pow(1 - p, 3)));
-          if (p < 1) requestAnimationFrame(step);
-        })(t0);
-      }),
-    { threshold: 0.6 },
-  );
-  $$("[data-count]").forEach((el) => counters.observe(el));
+  /* Every stat is written at its real value straight away. The old count-up
+     started at zero, so a visitor who glanced during the 1.5s animation read a
+     wrong figure (25,838 instead of 25,877). Motion is decoration; the number
+     is the point. */
+  $$("[data-count]").forEach((el) => fmt(el, +el.dataset.count));
 
   /* ---------- tilt on cards (mouse only) ---------- */
   if (!rm && matchMedia("(hover: hover)").matches) {
@@ -373,9 +365,19 @@
     }
   }
   let ticking = false;
+  let lastY = scrollY;
   addEventListener(
     "scroll",
     () => {
+      /* phone: the bottom bar steps out of the way while the reader scrolls
+         down and comes back on the first upward move */
+      const y = scrollY;
+      const fab = document.querySelector(".fab");
+      if (fab && matchMedia("(max-width: 768px)").matches) {
+        if (y > 240 && y > lastY + 4) fab.classList.add("fab-hide");
+        else if (y < lastY - 4 || y <= 240) fab.classList.remove("fab-hide");
+      }
+      lastY = y;
       if (!ticking) {
         ticking = true;
         requestAnimationFrame(() => {

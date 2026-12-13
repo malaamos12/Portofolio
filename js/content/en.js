@@ -62,13 +62,13 @@ window.SITE_CONTENT = {
     ]
   },
   "metrics": {
-    "note": "Ad numbers come straight from Meta Ads Manager. Sales and commission are client-reported: my ads brought the enquiries and the client’s own team closed the sales. The ad spend figure covers the 51 report ads and the real-estate campaigns; the Kapri and Nefr ads are not counted. The case studies below show what they mean in practice.",
+    "note": "Ad numbers come straight from Meta Ads Manager. Sales and commission are client-reported: my ads brought the enquiries and the client’s own team closed the sales. The ad spend figure is the 51 report ads on the trainers’ account (23,129 EGP) plus the four real-estate campaigns (2,748 EGP): 23,129 + 2,748 = 25,877. The Kapri and Nefr ads are not counted. The case studies below show what they mean in practice.",
     "items": [
       {
         "count": 25877,
         "dec": 0,
-        "suf": " EGP",
-        "label": "of ad spend managed (report ads and real-estate campaigns)"
+        "suf": " EGP",
+        "label": "of ad spend managed (51 trainer ads + 4 real-estate campaigns)"
       },
       {
         "count": 1173,
@@ -202,18 +202,12 @@ window.SITE_CONTENT = {
     "title": "Don’t take my word for it.",
     "sub": "What my manager, teammates and trainees say, and the recognition my coaching work earned.",
     "quotes": [
-      {
+{
         "q": "Mustafa, I truly appreciate your support and the great work we do together. I genuinely enjoy working with you because you understand my vision, and that makes our collaboration both smooth and productive. It’s always a pleasure working with you!",
         "name": "Rasha El Zaatry",
         "tag": "Client testimonial"
       },
-      {
-        "q": "Outstanding Coaching Award, Pay it Forward 2025, for coaching a group of professionals unlocking their full potential.",
-        "name": "ALX Arabia",
-        "tag": "Lead Coach award",
-        "cls": "me"
-      },
-      {
+{
         "q": "It’s a truly well-deserved step. We’re already seeing the huge value you bring to the team ya Darsh, 👏 looking forward to achieving even more success together!!",
         "name": "Amr Elsayed",
         "tag": "Workforce Manager, Intelcia",
@@ -223,7 +217,7 @@ window.SITE_CONTENT = {
           "alt": "LinkedIn recommendation by Amr Elsayed (screenshot)"
         }
       },
-      {
+{
         "q": "I had the pleasure of working with Mostafa at Intelcia, and his dedication, professionalism, and exceptional skills stood out immediately. He consistently delivered outstanding results, brought innovative solutions to challenges, and fostered a collaborative work environment.\n\nMostafa is a true asset to any team, and I highly recommend him to anyone looking for a talented person",
         "name": "Abdelrahman Moataz",
         "tag": "Workforce scheduling & planning || Flutter freelancer | RTM | Mobile developer | Android | IOS",
@@ -233,7 +227,7 @@ window.SITE_CONTENT = {
           "alt": "LinkedIn recommendation by Abdelrahman Moataz (screenshot)"
         }
       },
-      {
+{
         "q": "Mostafa is one of the greatest talents I’ve worked with, helpful dedicated with high attention to details",
         "name": "Abdelrahman Khalid",
         "tag": "Business Analysis & Solutions | Customer Service Operations | Digital Transformation",
@@ -243,27 +237,43 @@ window.SITE_CONTENT = {
           "alt": "LinkedIn recommendation by Abdelrahman Khalid (screenshot)"
         }
       },
-      {
+{
+        "q": "I worked hand to hand alongside Mostafa. He’s a great person to learn from and he was the reason I joined the workforce in the first place.",
+        "name": "Mohamed Sabry",
+        "tag": "LinkedIn recommendation"
+      },
+{
+        "q": "Mostafa was one of the best team members I’ve worked with, with an analytical mindset, critical thinking and communication skills",
+        "name": "Ahmed Abdin",
+        "tag": "LinkedIn recommendation"
+      },
+{
+        "q": "Outstanding Coaching Award, Pay it Forward 2025, for coaching a group of professionals unlocking their full potential.",
+        "name": "ALX Arabia",
+        "tag": "Lead Coach award",
+        "cls": "me"
+      },
+{
         "q": "It truly helped me improve, especially Mostafa Alaa, for mentoring, supporting, and providing insightful feedback.",
         "name": "Amr A. Hussien",
         "tag": "Pay It Forward bootcamp participant"
       },
-      {
+{
         "q": "Thank you for sharing your insights at ALX Coaches’ Corner. This experience was truly rewarding.",
         "name": "Batoul Allaithy",
         "tag": "Webinar attendee, ALX Coaches’ Corner"
       },
-      {
+{
         "q": "It was a pleasure meeting and learning from you all.",
         "name": "Muhammad Bahauddin Al-Muzayan",
         "tag": "Pay It Forward bootcamp participant"
       },
-      {
+{
         "q": "Your expertise and passion for coaching truly shone through.",
         "name": "Meran Hany",
         "tag": "ALX Relationship Manager"
       },
-      {
+{
         "q": "Mostafa, your sessions were very detailed and insightful, especially in digital marketing and SEO. You provided effective guidance and actionable insights, which were highly appreciated. Your approachability and willingness to share specific, impactful information helped participants feel more confident in their career paths. You made a notable impact, particularly in marketing and SEO fields.",
         "ql": "en",
         "name": "ALX Egypt",
@@ -273,17 +283,7 @@ window.SITE_CONTENT = {
           "alt": "ALX Egypt Community Coach graphic thanking Mostafa Alaa for detailed, insightful sessions"
         }
       },
-      {
-        "q": "I worked hand to hand alongside Mostafa. He’s a great person to learn from and he was the reason I joined the workforce in the first place.",
-        "name": "Mohamed Sabry",
-        "tag": "LinkedIn recommendation"
-      },
-      {
-        "q": "Mostafa was one of the best team members I’ve worked with, with an analytical mindset, critical thinking and communication skills",
-        "name": "Ahmed Abdin",
-        "tag": "LinkedIn recommendation"
-      },
-      {
+{
         "q": "From learners, to volunteers, to coaches, to role models, Ahmed and Mostafa show us exactly what it means to pay it forward.",
         "name": "ALX Egypt Alumni Network",
         "tag": "Success Story Highlight"
@@ -301,7 +301,7 @@ window.SITE_CONTENT = {
       "eyebrow": "Clothing brand campaign",
       "title": "Nefr Story",
       "goal": "Take a client’s ancient-Egypt-inspired clothing brand from an idea to market on almost no budget.",
-      "plain": "A client’s clothing brand that started as an idea. I took it from idea to market. On a small budget, one ad brought about 1,500 clicks for under 710 EGP.",
+      "plain": "A client’s clothing brand that started as an idea. I took it from idea to market. On a small budget, one ad brought about 1,500 clicks for under 710 EGP.",
       "did": "The owners had an idea. I set the tee and hoodie prices, planned what to sell and where, set up the store and cart on Easy Orders and built the product website. Then I ran the ads and followed up. I also did the content strategy and competitor analysis.",
       "pres": "One ad reached 32,621 people and brought 1,516 clicks for about 710 EGP, or 0.47 EGP a click.",
       "kpis": [
@@ -505,7 +505,7 @@ window.SITE_CONTENT = {
         "chip": "A New Year offer for one of the trainers"
       },
       "guide": true,
-      "note": "One Ramadan offer video reached 41,706 people for US$20.40 (about 1,000 EGP, March 2025). On ads with 10 or more chats, the cost per chat ran from 1.85 to 55 EGP",
+      "note": "One Ramadan offer video reached 41,706 people for US$20.40 (about 1,000 EGP, March 2025). On ads with 10 or more chats, the cost per chat ran from 1.85 to 55 EGP",
       "runs": [
         {
           "tag": "Chat ads",
@@ -517,7 +517,7 @@ window.SITE_CONTENT = {
           "mini": [
             [
               "Spent",
-              "118.61 EGP"
+              "118.61 EGP"
             ],
             [
               "Sales",
@@ -548,7 +548,7 @@ window.SITE_CONTENT = {
           "mini": [
             [
               "Spent",
-              "1,395.10 EGP"
+              "1,395.10 EGP"
             ],
             [
               "Sales",
@@ -620,7 +620,7 @@ window.SITE_CONTENT = {
           "mini": [
             [
               "Spent",
-              "1,061.56 EGP"
+              "1,061.56 EGP"
             ],
             [
               "Sales",
@@ -650,7 +650,7 @@ window.SITE_CONTENT = {
           "mini": [
             [
               "Spent",
-              "1,232.37 EGP"
+              "1,232.37 EGP"
             ],
             [
               "Sales",
@@ -680,7 +680,7 @@ window.SITE_CONTENT = {
           "mini": [
             [
               "Spent",
-              "1,397.21 EGP"
+              "1,397.21 EGP"
             ],
             [
               "Sales",
@@ -736,7 +736,7 @@ window.SITE_CONTENT = {
       "goal": "A property seller needed real buyer conversations for apartments in Faisal and land in Mansoura–Talkha, not just ad views.",
       "plain": "People looking for a flat or a plot of land messaged the seller directly. Each conversation cost about 2 EGP.",
       "did": "I ran message campaigns and engagement campaigns, tried photos against video, and compared people in Mansoura with people across Egypt.",
-      "pres": "Buyers messaged for about 2 EGP a chat. The best campaign started 644 conversations for 1,392 EGP. All four properties sold: 760,000 EGP in commission on 30.8M EGP of apartments and land.",
+      "pres": "Buyers messaged for about 2 EGP a chat. Four campaigns, about 2,748 EGP of ad spend in total: the best one started 644 conversations for 1,392 EGP, a second apartment campaign added 204 EGP, and the two land campaigns about 709 and 445 EGP. All four properties sold: 760,000 EGP in commission on 30.8M EGP of apartments and land.",
       "kpis": [
         [
           "760K EGP",
@@ -773,7 +773,7 @@ window.SITE_CONTENT = {
           "mini": [
             [
               "Spent",
-              "1,391.74 EGP"
+              "1,391.74 EGP"
             ],
             [
               "Commission earned",
@@ -807,7 +807,7 @@ window.SITE_CONTENT = {
           "mini": [
             [
               "Spent",
-              "203.67 EGP"
+              "203.67 EGP"
             ],
             [
               "Commission earned",
@@ -841,7 +841,7 @@ window.SITE_CONTENT = {
           "mini": [
             [
               "Spent",
-              "707.13 EGP"
+              "707.13 EGP"
             ],
             [
               "Commission earned",
@@ -875,7 +875,7 @@ window.SITE_CONTENT = {
           "mini": [
             [
               "Spent",
-              "445.21 EGP"
+              "445.21 EGP"
             ],
             [
               "Commission earned",
@@ -900,7 +900,7 @@ window.SITE_CONTENT = {
           }
         }
       ],
-      "teaser": "644 chats for 1,392 EGP. All four properties sold: 760K EGP commission on 30.8M EGP of apartments and land (client-reported)."
+      "teaser": "644 chats for 1,392 EGP. All four properties sold: 760K EGP commission on 30.8M EGP of apartments and land (client-reported)."
     }
   ],
   "posts": {
@@ -939,7 +939,7 @@ window.SITE_CONTENT = {
         "src": "assets/images/post-8.jpg",
         "id": "i-cc8",
         "alt": "Nefr Story hoodie post with a hooded figure at a temple",
-        "cap": "Nefr Story · 21 Dec 2024: hoodie post, priced at 799 EGP",
+        "cap": "Nefr Story · 21 Dec 2024: hoodie post, priced at 799 EGP",
         "res": "Brand ads: 1,516 clicks · 0.47 EGP each"
       },
       {
@@ -981,6 +981,9 @@ window.SITE_CONTENT = {
     "eyebrow": "Try it yourself",
     "title": "What could a chat be worth?",
     "sub": "Pick your field, your country, what counts as a result and your budget. The benchmark costs and conversion rates fill themselves in from 2025–2026 market data — you can’t set them, and that’s the point.",
+    "defaultIndustry": "fitness",
+    "avgLabel": "Market averages, not my results",
+    "avgSub": "The numbers below come from 2025–2026 market benchmarks for the field and country you picked. My own results are the case studies above.",
     "fields": {
       "industry": "Your field",
       "country": "Your country",
@@ -1041,6 +1044,7 @@ window.SITE_CONTENT = {
       {
         "id": "fitness",
         "label": "Fitness & wellness",
+        "price": 2000,
         "chat": [
           2,
           20
