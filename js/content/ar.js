@@ -203,6 +203,16 @@ window.SITE_CONTENT = {
     "sub": "كلام مديري وزمايلي ومتدربيني، توصيات من لينكدإن، والتكريم اللي خدته من أيه إل إكس.",
     "quotes": [
 {
+        "q": "Mostafa has managed all of my marketing campaigns so far, and I couldn't recommend him enough. He's professional, and genuinely invested in what he does. He patiently explains the reasoning and strategy behind his work. He's also open-minded, receptive to feedback, and always willing to consider different perspectives. I've recommended him on several occasions already, and I'll definitely continue doing so. Highly recommended!",
+        "name": "Youssef Mahmoud",
+        "tag": "Wellness Consultant | Healthcare Client Relations & Consultative Sales",
+        "ql": "en",
+        "img": {
+          "src": "assets/images/testimonials/youssef-mahmoud-linkedin.jpg?v=20261219a",
+          "alt": "لقطة شاشة لتوصية يوسف محمود على لينكدإن"
+        }
+      },
+{
         "q": "Mustafa, I truly appreciate your support and the great work we do together. I genuinely enjoy working with you because you understand my vision, and that makes our collaboration both smooth and productive. It’s always a pleasure working with you!",
         "name": "Rasha El Zaatry",
         "tag": "رأي عميلة"
